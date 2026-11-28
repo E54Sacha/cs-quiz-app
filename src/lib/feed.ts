@@ -1,4 +1,4 @@
-// The "Discover" feed: short facts to scroll through, from the lessons and from Wikipedia.
+// The "Discover" feed: short facts to scroll through, from the lessons and from Simple English Wikipedia.
 import { shuffle } from "./session";
 import type { Question } from "./types";
 
@@ -19,7 +19,7 @@ export function lessonFacts(questions: Question[], random = Math.random): FeedCa
   return shuffle(cards, random);
 }
 
-/** Two lesson facts, then one Wikipedia card, and so on (whatever is left goes at the end). */
+/** Two lesson facts, then one general-knowledge card, and so on (whatever is left goes at the end). */
 export function interleave(lessons: FeedCard[], wiki: FeedCard[]): FeedCard[] {
   const out: FeedCard[] = [];
   let l = 0;
@@ -31,59 +31,76 @@ export function interleave(lessons: FeedCard[], wiki: FeedCard[]): FeedCard[] {
   return out;
 }
 
-type WikiPage = {
-  titles?: { normalized?: string };
+/**
+ * General-knowledge topics, picked by hand so the feed covers science, nature and everyday things (not mostly history).
+ * Each one has a Simple English Wikipedia article (written in easy English) with a photo and a summary long enough
+ * to read on the card; checked on 2026-11-28.
+ */
+export const TOPICS: Record<string, string[]> = {
+  Space: ["Black_hole", "Saturn", "Sun", "Meteor", "Moon", "Neutron_star", "Jupiter", "Mars", "Venus", "International_Space_Station", "Comet", "Solar_eclipse", "Aurora"],
+  Animals: ["Octopus", "Tardigrade", "Ant", "Giraffe", "Elephant", "Axolotl", "Blue_whale", "Bat", "Jellyfish", "Platypus", "Dolphin", "Penguin", "Honey_bee", "Owl", "Chameleon"],
+  "Human body": ["Heart", "Skin", "Lung", "Eye", "Immune_system", "Blood", "Brain", "DNA"],
+  "Earth and weather": ["Rainbow", "Volcano", "Snow", "Glacier", "Tide", "Geyser", "Lightning", "Tornado", "Coral_reef", "Cloud"],
+  "Science around you": ["Ice", "Rust", "Fire", "Electricity", "Friction", "Gravity", "Water", "Atom", "Magnet", "Light"],
+  Inventions: ["Penicillin", "Telephone", "Internet", "Bicycle", "Printing_press", "Compass", "Wheel", "Light_bulb", "Refrigerator", "Paper", "Vaccine", "Camera"],
+  Food: ["Honey", "Chocolate", "Banana", "Rice", "Cheese", "Bread", "Popcorn", "Coffee", "Salt", "Yogurt"],
+  Plants: ["Seed", "Photosynthesis", "Cactus", "Mushroom", "Bamboo", "Venus_flytrap", "Sunflower"],
+  Arts: ["Mona_Lisa", "Opera", "Origami", "Guitar", "Violin", "Piano", "Chess"],
+  Places: ["Pacific_Ocean", "Antarctica", "Sahara", "Dead_Sea", "Iceland", "Great_Barrier_Reef", "Mount_Everest", "Grand_Canyon", "Amazon_River"],
+  Technology: ["Laser", "Smartphone", "Battery", "Microwave_oven", "Global_Positioning_System", "Computer"],
+};
+
+/** Every topic with its theme, in a random order (a new order each time the feed opens). */
+export function topicQueue(random = Math.random): { theme: string; title: string }[] {
+  return shuffle(
+    Object.entries(TOPICS).flatMap(([theme, titles]) => titles.map((title) => ({ theme, title }))),
+    random,
+  );
+}
+
+type Summary = {
+  type?: string;
   title?: string;
+  titles?: { normalized?: string };
   extract?: string;
   thumbnail?: { source: string };
   content_urls?: { mobile?: { page?: string }; desktop?: { page?: string } };
-  type?: string;
-};
-type Featured = {
-  tfa?: WikiPage;
-  image?: { title?: string; description?: { text?: string }; thumbnail?: { source: string }; file_page?: string };
-  onthisday?: { text: string; year: number; pages?: WikiPage[] }[];
 };
 
-const pageUrl = (p: WikiPage) => p.content_urls?.mobile?.page ?? p.content_urls?.desktop?.page;
-const pageTitle = (p: WikiPage) => p.titles?.normalized ?? p.title?.replace(/_/g, " ") ?? "";
 /** Wikipedia gives ~320 px thumbnails; ask for a bigger version of the same image so it stays sharp full-screen. */
 export const sharper = (url: string, width = 960) => url.replace(/\/(\d+)px-([^/]+)$/, (m, px, name) => (Number(px) < width ? `/${width}px-${name}` : m));
-const stripHtml = (s: string) => s.replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
 
-/** Turns one day of Wikipedia's featured feed into cards (only the ones with a picture and a link). */
-export function wikiCardsFromFeatured(feed: Featured, day: string): FeedCard[] {
-  const cards: FeedCard[] = [];
-  const tfa = feed.tfa;
-  if (tfa?.extract && tfa.thumbnail && pageUrl(tfa)) {
-    cards.push({ kind: "wiki", id: `wiki:${day}:tfa`, label: "Today's featured article", title: pageTitle(tfa), text: tfa.extract, image: sharper(tfa.thumbnail.source), url: pageUrl(tfa)! });
+/** The first few whole sentences, up to about `max` characters: enough to explain, short enough to read on one card. */
+export function shorten(text: string, max = 420): string {
+  const sentences = text.match(/[^.!?]+[.!?]+(\s+|$)/g) ?? [text];
+  let out = "";
+  for (const s of sentences) {
+    if (out && (out + s).length > max) break;
+    out += s;
   }
-  const img = feed.image;
-  if (img?.thumbnail && img.description?.text && img.file_page) {
-    cards.push({ kind: "wiki", id: `wiki:${day}:image`, label: "Picture of the day", title: (img.title ?? "").replace(/^File:/, "").replace(/\.[a-z]+$/i, "").replace(/_/g, " "), text: stripHtml(img.description.text), image: sharper(img.thumbnail.source), url: img.file_page });
-  }
-  for (const [i, event] of (feed.onthisday ?? []).entries()) {
-    const page = event.pages?.find((p) => p.thumbnail && pageUrl(p) && p.type !== "disambiguation");
-    if (!page) continue;
-    cards.push({ kind: "wiki", id: `wiki:${day}:otd:${i}`, label: `On this day in ${event.year}`, title: pageTitle(page), text: stripHtml(event.text), image: sharper(page.thumbnail!.source), url: pageUrl(page)! });
-  }
-  return cards;
+  return out.trim();
 }
 
-/**
- * One day of Wikipedia's featured feed (free, no key, readable from any site).
- * `daysAgo` lets the feed go back in time as you scroll.
- */
-export async function fetchWikiDay(daysAgo: number, now = new Date(), random = Math.random): Promise<FeedCard[]> {
-  const d = new Date(now);
-  d.setDate(d.getDate() - daysAgo);
-  const y = d.getFullYear();
-  const m = String(d.getMonth() + 1).padStart(2, "0");
-  const day = String(d.getDate()).padStart(2, "0");
-  const response = await fetch(`https://en.wikipedia.org/api/rest_v1/feed/featured/${y}/${m}/${day}`, {
-    // Wikipedia asks apps to say who they are (browsers can't set User-Agent, so this header is used).
-    headers: { "Api-User-Agent": "Recall/1.0 (student revision game)" },
-  });
-  if (!response.ok) throw new Error(`Wikipedia: ${response.status}`);
-  return shuffle(wikiCardsFromFeatured((await response.json()) as Featured, `${y}-${m}-${day}`), random).slice(0, 8);
+/** One summary → one card, or null if it has no photo or too little text to explain anything. */
+export function cardFromSummary(summary: Summary, theme: string): FeedCard | null {
+  const url = summary.content_urls?.mobile?.page ?? summary.content_urls?.desktop?.page;
+  const text = (summary.extract ?? "").trim();
+  if (summary.type !== "standard" || !summary.thumbnail || !url || text.length < 120) return null;
+  const title = summary.titles?.normalized ?? summary.title ?? "";
+  return { kind: "wiki", id: `wiki:${title}`, label: theme, title, text: shorten(text), image: sharper(summary.thumbnail.source), url };
+}
+
+/** The cards for a few topics, fetched in parallel; a topic that fails is just skipped. */
+export async function fetchTopicCards(topics: { theme: string; title: string }[]): Promise<FeedCard[]> {
+  const results = await Promise.allSettled(
+    topics.map(async ({ theme, title }) => {
+      const response = await fetch(`https://simple.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(title)}`, {
+        // Wikipedia asks apps to say who they are (browsers can't set User-Agent, so this header is used).
+        headers: { "Api-User-Agent": "Recall/1.0 (student revision game)" },
+      });
+      if (!response.ok) throw new Error(`${title}: ${response.status}`);
+      return cardFromSummary((await response.json()) as Summary, theme);
+    }),
+  );
+  return results.flatMap((r) => (r.status === "fulfilled" && r.value ? [r.value] : []));
 }

@@ -1,4 +1,4 @@
-import { interleave, lessonFacts, sharper, wikiCardsFromFeatured, type FeedCard } from "../feed";
+import { cardFromSummary, interleave, lessonFacts, sharper, shorten, topicQueue, TOPICS, type FeedCard } from "../feed";
 import type { Question } from "../types";
 
 const q = (id: string, explanation: string): Question => ({ id, type: "true_false", answer: true, question: "Q?", explanation, subject: "cs", topic: "t", lessonTitle: "Lesson", source: "https://x/lesson.html" });
@@ -21,28 +21,36 @@ describe("interleave", () => {
   });
 });
 
-describe("Wikipedia featured feed", () => {
-  it("keeps only items with a picture and a link", () => {
-    const page = (title: string, thumb = true) => ({
-      titles: { normalized: title },
-      extract: `${title} extract`,
-      thumbnail: thumb ? { source: `https://img/${title}.jpg` } : undefined,
-      content_urls: { mobile: { page: `https://wiki/${title}` } },
-    });
-    const cards = wikiCardsFromFeatured(
-      {
-        tfa: page("Featured"),
-        image: { title: "File:Nice_view.jpg", description: { text: "A <b>nice</b> view" }, thumbnail: { source: "https://img/view.jpg" }, file_page: "https://wiki/file" },
-        onthisday: [
-          { text: "Something happened.", year: 1905, pages: [page("No picture", false), page("Event")] },
-          { text: "Nothing to show.", year: 1999, pages: [page("Bare", false)] },
-        ],
-      },
-      "2026-11-28",
-    );
-    expect(cards.map((c) => (c.kind === "wiki" ? c.label : ""))).toEqual(["Today's featured article", "Picture of the day", "On this day in 1905"]);
-    expect(cards[1]).toMatchObject({ title: "Nice view", text: "A nice view" });
-    expect(cards[2]).toMatchObject({ title: "Event", url: "https://wiki/Event" });
+describe("general-knowledge topics", () => {
+  it("covers many themes, each topic once, in a random order", () => {
+    const queue = topicQueue();
+    const total = Object.values(TOPICS).flat().length;
+    expect(Object.keys(TOPICS).length).toBeGreaterThanOrEqual(10);
+    expect(queue).toHaveLength(total);
+    expect(new Set(queue.map((t) => t.title)).size).toBe(total);
+  });
+
+  it("makes a card only from a real article with a photo and enough text", () => {
+    const summary = {
+      type: "standard",
+      titles: { normalized: "Black hole" },
+      extract: "A black hole is a place in space where gravity is so strong that nothing can escape from it, even light. It forms when a big star collapses.",
+      thumbnail: { source: "https://upload.wikimedia.org/x/320px-Black_hole.jpg" },
+      content_urls: { mobile: { page: "https://simple.m.wikipedia.org/wiki/Black_hole" } },
+    };
+    expect(cardFromSummary(summary, "Space")).toMatchObject({ kind: "wiki", label: "Space", title: "Black hole", image: "https://upload.wikimedia.org/x/960px-Black_hole.jpg" });
+    expect(cardFromSummary({ ...summary, thumbnail: undefined }, "Space")).toBeNull();
+    expect(cardFromSummary({ ...summary, type: "disambiguation" }, "Space")).toBeNull();
+    expect(cardFromSummary({ ...summary, extract: "Too short." }, "Space")).toBeNull();
+  });
+
+  it("keeps whole sentences, up to about one card of text", () => {
+    const long = "First sentence here. " + "Another quite long sentence that keeps going for a while. ".repeat(12);
+    const short = shorten(long, 120);
+    expect(short.startsWith("First sentence here.")).toBe(true);
+    expect(short.endsWith(".")).toBe(true);
+    expect(short.length).toBeLessThanOrEqual(120);
+    expect(shorten("One sentence without an end")).toBe("One sentence without an end");
   });
 });
 

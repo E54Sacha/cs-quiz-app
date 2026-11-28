@@ -11,7 +11,7 @@ import { FloatingShapes } from "@/components/FloatingShapes";
 import { GameButton } from "@/components/GameButton";
 import { pretty } from "@/lib/bank";
 import { useBank } from "@/lib/BankContext";
-import { fetchWikiDay, interleave, lessonFacts, type FeedCard } from "@/lib/feed";
+import { fetchTopicCards, interleave, lessonFacts, topicQueue, type FeedCard } from "@/lib/feed";
 import { colors, fonts, radius, subjectColor } from "@/lib/theme";
 
 /** A full-screen, swipe-up feed of facts: "Did you know?" cards from the lessons and Wikipedia cards with photos. */
@@ -26,18 +26,18 @@ export default function Discover() {
   const [wiki, setWiki] = useState<FeedCard[]>([]);
   const [wikiFailed, setWikiFailed] = useState(false);
   const [active, setActive] = useState(0);
-  const daysLoaded = useRef(0);
+  // The general-knowledge topics in a new random order each time; fetched a few at a time as you scroll.
+  const queue = useRef(topicQueue());
   const loading = useRef(false);
 
   const loadMoreWiki = useCallback(async () => {
-    if (loading.current || daysLoaded.current > 30) return;
+    if (loading.current || queue.current.length === 0) return;
     loading.current = true;
+    const next = queue.current.splice(0, 5);
     try {
-      const cards = await fetchWikiDay(daysLoaded.current);
-      daysLoaded.current += 1;
+      const cards = await fetchTopicCards(next);
+      if (cards.length === 0) setWikiFailed(true); // offline: the lesson facts still work
       setWiki((w) => [...w, ...cards.filter((c) => !w.some((x) => x.id === c.id))]);
-    } catch {
-      setWikiFailed(true); // offline: the lesson facts still work
     } finally {
       loading.current = false;
     }
@@ -154,7 +154,6 @@ function WikiCard({ card, active, insets }: { card: Extract<FeedCard, { kind: "w
             <Image source={{ uri: card.image }} style={StyleSheet.absoluteFill} contentFit="cover" transition={300} alt={card.title} />
           </Animated.View>
         ) : null}
-        <View style={styles.photoShade} />
       </View>
       {active && (
         <View style={[styles.wikiBody, { paddingBottom: insets.bottom + 40 }]}>
@@ -164,13 +163,16 @@ function WikiCard({ card, active, insets }: { card: Extract<FeedCard, { kind: "w
           <Animated.Text entering={FadeInDown.delay(100).duration(400)} style={styles.wikiTitle}>
             {card.title}
           </Animated.Text>
-          <Animated.Text entering={FadeInDown.delay(200).duration(500)} style={styles.wikiText} numberOfLines={7}>
+          <Animated.Text entering={FadeInDown.delay(200).duration(500)} style={styles.wikiText} numberOfLines={9}>
             {card.text}
           </Animated.Text>
-          <Animated.View entering={FadeInDown.delay(320).duration(450)}>
-            <GameButton label="Read on Wikipedia" onPress={() => WebBrowser.openBrowserAsync(card.url).catch(() => {})} color="#FFFFFF" edge="#B9B4D6" textColor={colors.ink} style={{ marginTop: 16 }} />
-          </Animated.View>
-          <Text style={styles.creditDark}>From Wikipedia, the free encyclopedia</Text>
+          {/* The card explains it on its own; the article is only there for the curious. */}
+          <Text style={styles.creditDark}>
+            From Simple English Wikipedia.{" "}
+            <Text style={styles.more} onPress={() => WebBrowser.openBrowserAsync(card.url).catch(() => {})} accessibilityRole="link">
+              Read more
+            </Text>
+          </Text>
         </View>
       )}
     </View>
@@ -192,11 +194,11 @@ const styles = StyleSheet.create({
   actions: { flexDirection: "row", gap: 10, marginTop: 24 },
   credit: { fontFamily: fonts.body, fontSize: 13, color: "rgba(255,255,255,0.75)", marginTop: 14 },
   wikiCard: { paddingHorizontal: 0, justifyContent: "flex-end", backgroundColor: colors.ink },
-  photoWrap: { position: "absolute", left: 0, right: 0, top: 0, bottom: "38%", overflow: "hidden", backgroundColor: "#2A2350" },
-  photoShade: { position: "absolute", left: 0, right: 0, bottom: 0, height: 120, backgroundColor: "rgba(27,21,55,0.55)" },
+  photoWrap: { position: "absolute", left: 0, right: 0, top: 0, bottom: "45%", overflow: "hidden", backgroundColor: "#2A2350" },
   wikiBody: { paddingHorizontal: 22, paddingTop: 20, backgroundColor: colors.ink, borderTopLeftRadius: radius.card + 6, borderTopRightRadius: radius.card + 6, maxWidth: 680, width: "100%", alignSelf: "center" },
   wikiLabel: { fontFamily: fonts.bodyBold, fontSize: 14, color: colors.xp },
   wikiTitle: { fontFamily: fonts.display, fontSize: 30, color: "#FFFFFF", letterSpacing: -0.5, marginTop: 4 },
-  wikiText: { fontFamily: fonts.body, fontSize: 17, lineHeight: 24, color: "rgba(255,255,255,0.88)", marginTop: 10 },
-  creditDark: { fontFamily: fonts.body, fontSize: 12, color: "rgba(255,255,255,0.55)", marginTop: 12 },
+  wikiText: { fontFamily: fonts.body, fontSize: 19, lineHeight: 27, color: "rgba(255,255,255,0.92)", marginTop: 10 },
+  creditDark: { fontFamily: fonts.body, fontSize: 13, color: "rgba(255,255,255,0.55)", marginTop: 14 },
+  more: { fontFamily: fonts.bodyBold, color: colors.xp, textDecorationLine: "underline" },
 });
