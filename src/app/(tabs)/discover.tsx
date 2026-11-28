@@ -2,7 +2,7 @@ import { Image } from "expo-image";
 import { router } from "expo-router";
 import * as WebBrowser from "expo-web-browser";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { ActivityIndicator, FlatList, Pressable, StyleSheet, Text, useWindowDimensions, View } from "react-native";
+import { ActivityIndicator, FlatList, StyleSheet, Text, View } from "react-native";
 import Animated, { Easing, FadeInDown, FadeInUp, useAnimatedStyle, useReducedMotion, useSharedValue, withTiming } from "react-native-reanimated";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
@@ -15,9 +15,12 @@ import { fetchWikiDay, interleave, lessonFacts, type FeedCard } from "@/lib/feed
 import { colors, fonts, radius, subjectColor } from "@/lib/theme";
 
 /** A full-screen, swipe-up feed of facts: "Did you know?" cards from the lessons and Wikipedia cards with photos. */
-export default function Feed() {
-  const { height, width } = useWindowDimensions();
-  const insets = useSafeAreaInsets();
+export default function Discover() {
+  const safe = useSafeAreaInsets();
+  // Each card fills the space between the top of the screen and the tab bar, measured once laid out.
+  const [size, setSize] = useState({ width: 0, height: 0 });
+  const { width, height } = size;
+  const insets = { top: safe.top, bottom: 0 };
   const { bank } = useBank();
   const lessons = useMemo(() => (bank ? lessonFacts(bank.questions) : []), [bank]);
   const [wiki, setWiki] = useState<FeedCard[]>([]);
@@ -58,8 +61,8 @@ export default function Feed() {
   }, [active, items.length, wikiFailed, loadMoreWiki]);
 
   return (
-    <View style={styles.screen}>
-      {items.length === 0 ? (
+    <View style={styles.screen} onLayout={(e) => setSize({ width: e.nativeEvent.layout.width, height: e.nativeEvent.layout.height })}>
+      {items.length === 0 || height === 0 ? (
         <View style={styles.center}>
           <ActivityIndicator color="#FFFFFF" />
           <Text style={styles.loading}>Finding facts…</Text>
@@ -85,14 +88,11 @@ export default function Feed() {
         />
       )}
 
-      <View style={[styles.topBar, { top: insets.top + 8 }]} pointerEvents="box-none">
-        <Pressable onPress={() => (router.canGoBack() ? router.back() : router.replace("/"))} accessibilityRole="button" accessibilityLabel="Close the feed" hitSlop={12} style={styles.close}>
-          <Text style={styles.closeText}>✕</Text>
-        </Pressable>
+      <View style={[styles.topBar, { top: insets.top + 10 }]} pointerEvents="none">
         <Text style={styles.brand}>Discover</Text>
       </View>
       {active === 0 && items.length > 1 && (
-        <Animated.Text entering={FadeInUp.delay(800)} style={[styles.swipeHint, { bottom: insets.bottom + 18 }]}>
+        <Animated.Text entering={FadeInUp.delay(800)} style={[styles.swipeHint, { bottom: 14 }]}>
           Swipe up for the next fact
         </Animated.Text>
       )}
@@ -182,8 +182,6 @@ const styles = StyleSheet.create({
   center: { flex: 1, alignItems: "center", justifyContent: "center", gap: 12 },
   loading: { fontFamily: fonts.bodyBold, fontSize: 16, color: "#FFFFFF" },
   topBar: { position: "absolute", left: 16, right: 16, flexDirection: "row", alignItems: "center", gap: 12 },
-  close: { width: 40, height: 40, borderRadius: 20, backgroundColor: "rgba(0,0,0,0.35)", alignItems: "center", justifyContent: "center" },
-  closeText: { fontFamily: fonts.bodyBold, fontSize: 18, color: "#FFFFFF" },
   brand: { fontFamily: fonts.display, fontSize: 22, color: "#FFFFFF", textShadowColor: "rgba(0,0,0,0.35)", textShadowRadius: 6 },
   swipeHint: { position: "absolute", alignSelf: "center", fontFamily: fonts.bodyBold, fontSize: 14, color: "rgba(255,255,255,0.85)" },
   card: { flex: 1, paddingHorizontal: 22, justifyContent: "center", overflow: "hidden" },

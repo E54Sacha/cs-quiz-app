@@ -26,7 +26,12 @@ export default function RootLayout() {
       <BankProvider>
         <ProgressProvider>
           <StatusBar style="dark" />
-          <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.bg } }} />
+          <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.bg } }}>
+            <Stack.Screen name="(tabs)" />
+            <Stack.Screen name="subject" />
+            {/* A quiz covers the tabs, so nothing distracts from the question. */}
+            <Stack.Screen name="play" options={{ gestureEnabled: false }} />
+          </Stack>
         </ProgressProvider>
       </BankProvider>
     </SafeAreaProvider>

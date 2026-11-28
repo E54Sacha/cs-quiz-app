@@ -1,5 +1,5 @@
 import * as Haptics from "expo-haptics";
-import { router, useLocalSearchParams } from "expo-router";
+import { router, useLocalSearchParams, type Href } from "expo-router";
 import { useEffect, useState } from "react";
 import { Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
 import Animated, { FadeIn, FadeInDown, useAnimatedStyle, useSharedValue, withSequence, withTiming } from "react-native-reanimated";
@@ -93,7 +93,7 @@ export default function Play() {
     setXp(0);
   }
 
-  const leave = () => (router.canGoBack() ? router.back() : router.replace("/"));
+  const leave = () => (router.canGoBack() ? router.back() : router.replace("/" as Href));
   const answered = Math.min(index + (given !== null ? 1 : 0), list.length);
 
   return (

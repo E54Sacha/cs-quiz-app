@@ -20,7 +20,7 @@ export default function Subject() {
   return (
     <SafeAreaView style={[styles.screen, { backgroundColor: c.main }]} edges={["top"]}>
       <View style={styles.header}>
-        <Pressable onPress={() => (router.canGoBack() ? router.back() : router.replace("/"))} accessibilityRole="button" hitSlop={12}>
+        <Pressable onPress={() => (router.canGoBack() ? router.back() : router.replace("/subjects"))} accessibilityRole="button" hitSlop={12}>
           <Text style={styles.back}>‹ Subjects</Text>
         </Pressable>
         <Text style={styles.title}>{pretty(s)}</Text>
