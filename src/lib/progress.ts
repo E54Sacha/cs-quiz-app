@@ -22,14 +22,30 @@ export type Progress = {
   streak: { count: number; lastDay: string | null };
   /** The last daily challenge finished (only one bonus per day) */
   daily?: { day: string; score: number; total: number };
+  /** XP earned per day ("YYYY-MM-DD" → XP), for the daily goal; only recent days are kept */
+  xpByDay?: Record<string, number>;
 };
 
 export const DAILY_BONUS = 20;
+/** The daily goal shown as the brain filling up: about 5 right answers. */
+export const DAILY_XP_GOAL = 50;
+const DAYS_KEPT = 60;
+
+/** Adds XP to a day's total, dropping days older than DAYS_KEPT so the saved data stays small. */
+function addDayXp(byDay: Record<string, number> | undefined, day: string, xp: number): Record<string, number> {
+  const next = { ...byDay, [day]: (byDay?.[day] ?? 0) + xp };
+  const oldest = addDays(day, -DAYS_KEPT);
+  for (const d of Object.keys(next)) if (d < oldest) delete next[d];
+  return next;
+}
+
+/** XP earned on a given day. */
+export const xpOn = (progress: Progress, day: string) => progress.xpByDay?.[day] ?? 0;
 
 /** Records a finished daily challenge; the bonus XP is only given the first time each day. */
 export function recordDaily(progress: Progress, day: string, score: number, total: number): Progress {
   if (progress.daily?.day === day) return progress;
-  return { ...progress, xp: progress.xp + DAILY_BONUS, daily: { day, score, total } };
+  return { ...progress, xp: progress.xp + DAILY_BONUS, xpByDay: addDayXp(progress.xpByDay, day, DAILY_BONUS), daily: { day, score, total } };
 }
 
 export const dailyDone = (progress: Progress, today: string) => progress.daily?.day === today;
@@ -48,7 +64,8 @@ export function recordAnswer(progress: Progress, questionId: string, right: bool
   const streak =
     lastDay === today ? progress.streak : { count: lastDay === addDays(today, -1) ? count + 1 : 1, lastDay: today };
 
-  return { ...progress, cards: { ...progress.cards, [questionId]: card }, xp: progress.xp + (right ? XP_RIGHT : XP_WRONG), streak };
+  const gained = right ? XP_RIGHT : XP_WRONG;
+  return { ...progress, cards: { ...progress.cards, [questionId]: card }, xp: progress.xp + gained, xpByDay: addDayXp(progress.xpByDay, today, gained), streak };
 }
 
 /** The streak to show: it's lost once a whole day passes without playing. */

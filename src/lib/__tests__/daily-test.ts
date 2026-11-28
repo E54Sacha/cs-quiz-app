@@ -1,4 +1,4 @@
-import { DAILY_BONUS, dailyDone, emptyProgress, recordDaily } from "../progress";
+import { DAILY_BONUS, DAILY_XP_GOAL, dailyDone, emptyProgress, recordAnswer, recordDaily, XP_RIGHT, XP_WRONG, xpOn } from "../progress";
 import { seededRandom } from "../random";
 import { buildDaily, buildShuffle } from "../session";
 import type { Question } from "../types";
@@ -52,5 +52,24 @@ describe("shuffle", () => {
     const s = buildShuffle(qs, seededRandom(1));
     expect(new Set(s.map((q) => q.id)).size).toBe(10);
     expect(new Set(s.map((q) => q.subject)).size).toBe(2);
+  });
+});
+
+describe("daily XP goal", () => {
+  it("adds up today's XP from answers and the daily bonus, separately for each day", () => {
+    let p = recordAnswer(emptyProgress(), "a", true, "2026-11-28");
+    p = recordAnswer(p, "b", false, "2026-11-28");
+    p = recordDaily(p, "2026-11-28", 1, 2);
+    expect(xpOn(p, "2026-11-28")).toBe(XP_RIGHT + XP_WRONG + DAILY_BONUS);
+    expect(xpOn(p, "2026-11-29")).toBe(0); // a new day starts empty
+    p = recordAnswer(p, "c", true, "2026-11-29");
+    expect(xpOn(p, "2026-11-29")).toBe(XP_RIGHT);
+    expect(DAILY_XP_GOAL).toBeGreaterThan(XP_RIGHT);
+  });
+
+  it("only keeps recent days", () => {
+    let p = recordAnswer(emptyProgress(), "a", true, "2026-01-01");
+    p = recordAnswer(p, "b", true, "2026-11-28");
+    expect(Object.keys(p.xpByDay ?? {})).toEqual(["2026-11-28"]);
   });
 });
