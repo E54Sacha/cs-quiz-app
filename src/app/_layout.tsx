@@ -7,6 +7,7 @@ import { useEffect } from "react";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 
 import { BankProvider } from "@/lib/BankContext";
+import { ProgressProvider } from "@/lib/ProgressContext";
 import { colors } from "@/lib/theme";
 
 SplashScreen.preventAutoHideAsync();
@@ -23,8 +24,10 @@ export default function RootLayout() {
   return (
     <SafeAreaProvider>
       <BankProvider>
-        <StatusBar style="dark" />
-        <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.bg } }} />
+        <ProgressProvider>
+          <StatusBar style="dark" />
+          <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.bg } }} />
+        </ProgressProvider>
       </BankProvider>
     </SafeAreaProvider>
   );

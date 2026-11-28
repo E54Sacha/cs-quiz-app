@@ -1,5 +1,6 @@
 import { normalize, pretty, questionsFromQuiz, topicsOf } from "../bank";
-import { buildSession, isRight, shuffle } from "../session";
+import { emptyProgress, recordAnswer } from "../progress";
+import { buildReview, buildSession, isRight, shuffle } from "../session";
 
 const meta = { lessonId: "cs/networking/tcp", subject: "cs", topic: "networking", lessonTitle: "TCP" };
 const entry = { id: "cs/networking/tcp", title: "TCP", subject: "cs", topic: "networking", questions: 3, quiz: "cs/networking/tcp.quiz.json", page: "cs/networking/tcp.html" };
@@ -39,12 +40,27 @@ describe("sessions", () => {
     entry,
   );
 
-  it("takes at most 10 playable questions of the topic", () => {
-    const s = buildSession(qs, "cs", "networking");
+  const today = "2026-11-28";
+
+  it("takes at most 10 questions of the topic, all different", () => {
+    const s = buildSession(qs, "cs", "networking", emptyProgress(), today);
     expect(s).toHaveLength(10);
-    expect(s.every((q) => q.type === "true_false")).toBe(true);
     expect(new Set(s.map((q) => q.id)).size).toBe(10);
-    expect(buildSession(qs, "cs", "databases")).toEqual([]);
+    expect(buildSession(qs, "cs", "databases", emptyProgress(), today)).toEqual([]);
+  });
+
+  it("puts questions due for review first, then new ones", () => {
+    let p = recordAnswer(emptyProgress(), qs[0].id, false, "2026-11-27"); // missed yesterday: due today
+    p = recordAnswer(p, qs[1].id, true, "2026-11-27"); // known: due in 2 days
+    const s = buildSession(qs, "cs", "networking", p, today);
+    expect(s[0].id).toBe(qs[0].id);
+    expect(s.map((q) => q.id)).not.toContain(qs[1].id); // 11 new questions fill the other 9 places first
+  });
+
+  it("review takes only the due questions, from every topic", () => {
+    const p = recordAnswer(emptyProgress(), qs[3].id, false, "2026-11-27");
+    expect(buildReview(qs, p, today).map((q) => q.id)).toEqual([qs[3].id]);
+    expect(buildReview(qs, emptyProgress(), today)).toEqual([]);
   });
 
   it("checks true/false and multiple choice answers", () => {

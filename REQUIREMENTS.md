@@ -67,10 +67,10 @@ Each day ends on something you can demo.
 - **Demo at the end of the day:** on the web and on the phone, pick "Networking" and answer real questions from your lessons.
 
 ### Day 2: All modes, spaced repetition, progress
-- [ ] Fill in the blank (accepted answers, case and accents ignored) and flashcards for open questions
-- [ ] Leitner boxes and a "Review today" session
-- [ ] XP, daily streak, mastery per topic, weakest topics; saved on the device
-- [ ] Unit tests: box moves, review dates, streak across days, answer checking
+- [x] Fill in the blank (accepted answers, case and accents ignored) and flashcards for open questions
+- [x] Leitner boxes and a "Review today" session
+- [x] XP, daily streak, mastery per topic, weakest topics; saved on the device
+- [x] Unit tests: box moves, review dates, streak across days, answer checking
 - **Demo at the end of the day:** answer a session, close the app, reopen it: XP and streak are kept, and the missed questions are in tomorrow's review (shown with a test that moves the date).
 
 ### Day 3: The question pipeline

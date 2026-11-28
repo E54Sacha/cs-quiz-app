@@ -1,16 +1,25 @@
 import * as Haptics from "expo-haptics";
 import { router, useLocalSearchParams } from "expo-router";
-import { useMemo, useState } from "react";
-import { Platform, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
+import { useState } from "react";
+import { Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 import { Figure } from "@/components/Figure";
 import { GameButton } from "@/components/GameButton";
 import { pretty } from "@/lib/bank";
 import { useBank } from "@/lib/BankContext";
-import { buildSession, isRight } from "@/lib/session";
+import { XP_RIGHT, XP_WRONG } from "@/lib/progress";
+import { useProgress } from "@/lib/ProgressContext";
+import { buildReview, buildSession, isRight, type Answer } from "@/lib/session";
 import { colors, fonts, radius, subjectColor } from "@/lib/theme";
 import type { Question } from "@/lib/types";
+
+const KIND: Record<Question["type"], string> = {
+  true_false: "True or false?",
+  multiple_choice: "Pick one",
+  fill_blank: "Fill in the blank",
+  open: "Think of your answer, then check",
+};
 
 const feel = (right: boolean) => {
   if (Platform.OS === "web") return;
@@ -18,39 +27,52 @@ const feel = (right: boolean) => {
 };
 
 export default function Play() {
-  const { subject = "", topic = "" } = useLocalSearchParams<{ subject?: string; topic?: string }>();
+  const { subject = "", topic = "", mode } = useLocalSearchParams<{ subject?: string; topic?: string; mode?: string }>();
+  const review = mode === "review";
   const { bank } = useBank();
-  const c = subjectColor(subject);
-  const [round, setRound] = useState(0); // bumping it starts a new session
-  const session = useMemo(() => (bank ? buildSession(bank.questions, subject, topic) : []), [bank, subject, topic, round]); // eslint-disable-line react-hooks/exhaustive-deps
+  const { progress, ready, record, today } = useProgress();
+  // The questions are picked once when the session starts (answering must not reshuffle them).
+  const [session, setSession] = useState<Question[] | null>(null);
   const [index, setIndex] = useState(0);
-  const [picked, setPicked] = useState<boolean | number | null>(null);
+  const [given, setGiven] = useState<Answer | null>(null);
   const [score, setScore] = useState(0);
+  const [xp, setXp] = useState(0);
 
-  const question = session[index];
-  const done = bank !== null && index >= session.length;
+  if (session === null && bank && ready) {
+    setSession(review ? buildReview(bank.questions, progress, today) : buildSession(bank.questions, subject, topic, progress, today));
+  }
 
-  function answer(value: boolean | number) {
-    if (picked !== null || !question) return;
-    const right = isRight(question, value);
-    setPicked(value);
-    if (right) setScore((s) => s + 1);
-    feel(right);
+  const list = session ?? [];
+  const question = list[index];
+  const done = session !== null && index >= list.length;
+  const c = subjectColor(review ? (question?.subject ?? "cs") : subject);
+  const right = question && given !== null ? isRight(question, given) : false;
+
+  function answer(value: Answer) {
+    if (given !== null || !question) return;
+    const ok = isRight(question, value);
+    setGiven(value);
+    record(question.id, ok);
+    if (ok) setScore((s) => s + 1);
+    setXp((x) => x + (ok ? XP_RIGHT : XP_WRONG));
+    feel(ok);
   }
 
   function next() {
-    setPicked(null);
+    setGiven(null);
     setIndex((i) => i + 1);
   }
 
   function restart() {
-    setRound((r) => r + 1);
+    setSession(null); // picked again on the next render, with the updated progress
     setIndex(0);
-    setPicked(null);
+    setGiven(null);
     setScore(0);
+    setXp(0);
   }
 
   const leave = () => (router.canGoBack() ? router.back() : router.replace("/"));
+  const answered = Math.min(index + (given !== null ? 1 : 0), list.length);
 
   return (
     <SafeAreaView style={styles.screen}>
@@ -58,43 +80,37 @@ export default function Play() {
         <Pressable onPress={leave} accessibilityRole="button" accessibilityLabel="Quit this session" hitSlop={12}>
           <Text style={styles.quit}>✕</Text>
         </Pressable>
-        <View style={styles.track} accessibilityLabel={`Question ${Math.min(index + 1, session.length)} of ${session.length}`}>
-          <View style={[styles.fill, { backgroundColor: c.main, width: `${session.length ? (Math.min(index + (picked !== null ? 1 : 0), session.length) / session.length) * 100 : 0}%` }]} />
+        <View style={styles.track} accessibilityLabel={`${answered} of ${list.length} answered`}>
+          <View style={[styles.fill, { backgroundColor: c.main, width: `${list.length ? (answered / list.length) * 100 : 0}%` }]} />
         </View>
         <Text style={styles.topicLabel} numberOfLines={1}>
-          {pretty(topic)}
+          {review ? "Review" : pretty(topic)}
         </Text>
       </View>
 
-      {done ? (
-        <Summary score={score} total={session.length} color={c} onAgain={restart} onLeave={leave} />
+      {done && list.length > 0 ? (
+        <Summary score={score} total={list.length} xp={xp} review={review} color={c} onAgain={restart} onLeave={leave} />
       ) : question ? (
-        <ScrollView contentContainerStyle={styles.body}>
-          <Text style={styles.kind}>{question.type === "true_false" ? "True or false?" : "Pick one"}</Text>
+        <ScrollView contentContainerStyle={styles.body} keyboardShouldPersistTaps="handled">
+          {review && <Text style={[styles.from, { color: c.edge }]}>{`${pretty(question.subject)}: ${pretty(question.topic)}`}</Text>}
+          <Text style={styles.kind}>{KIND[question.type]}</Text>
           <Text style={styles.question}>{question.question}</Text>
           {question.figure && <Figure svg={question.figure} />}
 
-          <View style={styles.answers}>
-            {question.type === "true_false"
-              ? [true, false].map((value) => (
-                  <AnswerCard key={String(value)} label={value ? "True" : "False"} value={value} question={question} picked={picked} onPick={answer} />
-                ))
-              : question.type === "multiple_choice"
-                ? question.options.map((option, i) => <AnswerCard key={i} label={option} value={i} question={question} picked={picked} onPick={answer} />)
-                : null}
-          </View>
+          <AnswerArea key={question.id} question={question} given={given} onAnswer={answer} color={c} />
 
-          {picked !== null && (
-            <View style={[styles.feedback, { backgroundColor: isRight(question, picked) ? colors.rightSoft : colors.wrongSoft }]} accessibilityLiveRegion="polite">
-              <Text style={[styles.verdict, { color: isRight(question, picked) ? colors.right : colors.wrong }]}>{isRight(question, picked) ? "Right!" : "Not quite"}</Text>
+          {given !== null && (
+            <View style={[styles.feedback, { backgroundColor: right ? colors.rightSoft : colors.wrongSoft }]} accessibilityLiveRegion="polite">
+              <Text style={[styles.verdict, { color: right ? colors.right : colors.wrong }]}>{verdict(question, right)}</Text>
+              {question.type === "fill_blank" && !right && <Text style={styles.expected}>Answer: {question.answer}</Text>}
               <Text style={styles.explanation}>{question.explanation}</Text>
-              <GameButton label={index + 1 < session.length ? "Next question" : "See my score"} onPress={next} color={c.main} edge={c.edge} textColor="#FFFFFF" style={{ marginTop: 14 }} />
+              <GameButton label={index + 1 < list.length ? "Next question" : "See my score"} onPress={next} color={c.main} edge={c.edge} textColor="#FFFFFF" style={{ marginTop: 14 }} />
             </View>
           )}
         </ScrollView>
-      ) : bank ? (
+      ) : session !== null ? (
         <View style={styles.body}>
-          <Text style={styles.question}>No playable questions in this topic yet.</Text>
+          <Text style={styles.question}>{review ? "Nothing to review today. Come back tomorrow, or practise a topic." : "No questions in this topic yet."}</Text>
           <GameButton label="Back" onPress={leave} style={{ marginTop: 16 }} />
         </View>
       ) : (
@@ -106,10 +122,82 @@ export default function Play() {
   );
 }
 
-function AnswerCard({ label, value, question, picked, onPick }: { label: string; value: boolean | number; question: Question; picked: boolean | number | null; onPick: (v: boolean | number) => void }) {
-  const answered = picked !== null;
+function verdict(question: Question, right: boolean): string {
+  if (question.type === "open") return right ? "Nice, you knew it" : "Now you know it";
+  return right ? "Right!" : "Not quite";
+}
+
+type Color = { main: string; edge: string; soft: string };
+
+/** The answer controls for each kind of question. */
+function AnswerArea({ question, given, onAnswer, color }: { question: Question; given: Answer | null; onAnswer: (a: Answer) => void; color: Color }) {
+  const [typed, setTyped] = useState("");
+  const [revealed, setRevealed] = useState(false);
+
+  switch (question.type) {
+    case "true_false":
+      return (
+        <View style={styles.answers}>
+          {[true, false].map((value) => (
+            <ChoiceCard key={String(value)} label={value ? "True" : "False"} value={value} question={question} given={given} onPick={onAnswer} />
+          ))}
+        </View>
+      );
+    case "multiple_choice":
+      return (
+        <View style={styles.answers}>
+          {question.options.map((option, i) => (
+            <ChoiceCard key={i} label={option} value={i} question={question} given={given} onPick={onAnswer} />
+          ))}
+        </View>
+      );
+    case "fill_blank":
+      return (
+        <View style={styles.answers}>
+          <TextInput
+            value={typed}
+            onChangeText={setTyped}
+            onSubmitEditing={() => typed.trim() && onAnswer(typed)}
+            editable={given === null}
+            placeholder="Type the missing word"
+            placeholderTextColor={colors.muted}
+            autoCapitalize="none"
+            autoCorrect={false}
+            returnKeyType="done"
+            accessibilityLabel="Your answer"
+            style={[styles.input, given !== null && { borderColor: isRight(question, given) ? colors.right : colors.wrong }]}
+          />
+          {given === null && <GameButton label="Check" onPress={() => onAnswer(typed)} disabled={!typed.trim()} color={color.main} edge={color.edge} textColor="#FFFFFF" />}
+        </View>
+      );
+    case "open":
+      return (
+        <View style={styles.answers}>
+          {!revealed ? (
+            <GameButton label="Show the answer" onPress={() => setRevealed(true)} color={color.main} edge={color.edge} textColor="#FFFFFF" />
+          ) : (
+            <>
+              <View style={[styles.modelAnswer, { borderColor: color.main }]}>
+                <Text style={styles.modelLabel}>Answer</Text>
+                <Text style={styles.modelText}>{question.answer}</Text>
+              </View>
+              {given === null && (
+                <View style={styles.selfGrade}>
+                  <GameButton label="I knew it" onPress={() => onAnswer(true)} color={colors.right} edge="#0C7A4D" textColor="#FFFFFF" style={{ flex: 1 }} />
+                  <GameButton label="Not yet" onPress={() => onAnswer(false)} style={{ flex: 1 }} />
+                </View>
+              )}
+            </>
+          )}
+        </View>
+      );
+  }
+}
+
+function ChoiceCard({ label, value, question, given, onPick }: { label: string; value: boolean | number; question: Question; given: Answer | null; onPick: (v: Answer) => void }) {
+  const answered = given !== null;
   const correct = isRight(question, value);
-  const chosen = picked === value;
+  const chosen = given === value;
   // After answering: the right answer turns green, a wrong pick turns red, the rest fade.
   const face = !answered ? colors.card : correct ? colors.right : chosen ? colors.wrong : colors.card;
   const edge = !answered ? colors.line : correct ? "#0C7A4D" : chosen ? "#B02236" : colors.line;
@@ -127,7 +215,7 @@ function AnswerCard({ label, value, question, picked, onPick }: { label: string;
   );
 }
 
-function Summary({ score, total, color, onAgain, onLeave }: { score: number; total: number; color: { main: string; edge: string; soft: string }; onAgain: () => void; onLeave: () => void }) {
+function Summary({ score, total, xp, review, color, onAgain, onLeave }: { score: number; total: number; xp: number; review: boolean; color: Color; onAgain: () => void; onLeave: () => void }) {
   const ratio = total ? score / total : 0;
   const message = ratio === 1 ? "Perfect round!" : ratio >= 0.7 ? "Nicely done." : ratio >= 0.4 ? "Getting there." : "Worth another go.";
   return (
@@ -137,9 +225,11 @@ function Summary({ score, total, color, onAgain, onLeave }: { score: number; tot
           {score}/{total}
         </Text>
         <Text style={styles.scoreMsg}>{message}</Text>
+        <Text style={styles.scoreXp}>+{xp} XP</Text>
       </View>
-      <GameButton label="Play again" onPress={onAgain} color={color.main} edge={color.edge} textColor="#FFFFFF" style={{ marginTop: 18 }} />
-      <GameButton label="Choose another topic" onPress={onLeave} style={{ marginTop: 10 }} />
+      <Text style={styles.summaryNote}>Missed questions come back in tomorrow&apos;s review; the ones you knew come back later.</Text>
+      {!review && <GameButton label="Play again" onPress={onAgain} color={color.main} edge={color.edge} textColor="#FFFFFF" style={{ marginTop: 16 }} />}
+      <GameButton label={review ? "Done" : "Choose another topic"} onPress={onLeave} style={{ marginTop: 10 }} />
     </View>
   );
 }
@@ -152,13 +242,22 @@ const styles = StyleSheet.create({
   fill: { height: "100%", borderRadius: 999 },
   topicLabel: { fontFamily: fonts.bodyBold, fontSize: 14, color: colors.muted, maxWidth: 120 },
   body: { padding: 20, paddingBottom: 48, maxWidth: 720, width: "100%", alignSelf: "center" },
-  kind: { fontFamily: fonts.bodyBold, fontSize: 15, color: colors.muted, textTransform: "none", marginTop: 8 },
+  from: { fontFamily: fonts.bodyBold, fontSize: 14, marginTop: 8 },
+  kind: { fontFamily: fonts.bodyBold, fontSize: 15, color: colors.muted, marginTop: 8 },
   question: { fontFamily: fonts.displayBold, fontSize: 24, lineHeight: 31, color: colors.ink, marginTop: 6 },
   answers: { gap: 6, marginTop: 20 },
+  input: { fontFamily: fonts.bodyBold, fontSize: 20, color: colors.ink, backgroundColor: colors.card, borderRadius: radius.button, borderWidth: 2, borderColor: colors.line, paddingHorizontal: 16, paddingVertical: 14, marginBottom: 6 },
+  modelAnswer: { backgroundColor: colors.card, borderRadius: radius.card, borderWidth: 2, padding: 16 },
+  modelLabel: { fontFamily: fonts.bodyBold, fontSize: 13, color: colors.muted },
+  modelText: { fontFamily: fonts.body, fontSize: 18, lineHeight: 25, color: colors.ink, marginTop: 4 },
+  selfGrade: { flexDirection: "row", gap: 10, marginTop: 6 },
   feedback: { borderRadius: radius.card, padding: 18, marginTop: 18 },
   verdict: { fontFamily: fonts.display, fontSize: 24 },
+  expected: { fontFamily: fonts.bodyBold, fontSize: 17, color: colors.ink, marginTop: 4 },
   explanation: { fontFamily: fonts.body, fontSize: 17, lineHeight: 24, color: colors.ink, marginTop: 6 },
   scoreCard: { borderRadius: radius.card, padding: 28, alignItems: "center", marginTop: 24 },
   scoreBig: { fontFamily: fonts.display, fontSize: 72, color: "#FFFFFF", letterSpacing: -2 },
   scoreMsg: { fontFamily: fonts.bodyBold, fontSize: 20, color: "#FFFFFF", marginTop: 4 },
+  scoreXp: { fontFamily: fonts.display, fontSize: 22, color: "#FFFFFF", marginTop: 10, opacity: 0.95 },
+  summaryNote: { fontFamily: fonts.body, fontSize: 15, color: colors.muted, textAlign: "center", marginTop: 14, lineHeight: 21 },
 });
