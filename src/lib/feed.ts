@@ -34,20 +34,24 @@ export function interleave(lessons: FeedCard[], wiki: FeedCard[]): FeedCard[] {
 /**
  * General-knowledge topics, picked by hand so the feed covers science, nature and everyday things (not mostly history).
  * Each one has a Simple English Wikipedia article (written in easy English) with a photo and a summary long enough
- * to read on the card; checked on 2026-11-28.
+ * to read on the card; all checked on 2026-11-28 (the ones too short or without a photo were left out).
  */
 export const TOPICS: Record<string, string[]> = {
   Space: ["Black_hole", "Saturn", "Sun", "Meteor", "Moon", "Neutron_star", "Jupiter", "Mars", "Venus", "International_Space_Station", "Comet", "Solar_eclipse", "Aurora"],
-  Animals: ["Octopus", "Tardigrade", "Ant", "Giraffe", "Elephant", "Axolotl", "Blue_whale", "Bat", "Jellyfish", "Platypus", "Dolphin", "Penguin", "Honey_bee", "Owl", "Chameleon"],
+  Animals: ["Octopus", "Tardigrade", "Ant", "Giraffe", "Elephant", "Axolotl", "Blue_whale", "Bat", "Jellyfish", "Platypus", "Dolphin", "Penguin", "Honey_bee", "Owl", "Chameleon", "Triceratops", "Tyrannosaurus", "Archaeopteryx", "Woolly_mammoth"],
+  "Ocean life": ["Manta_ray", "Sea_turtle", "Squid", "Orca", "Clownfish", "Seahorse", "Sea_otter", "Coral_reef", "Great_Barrier_Reef"],
   "Human body": ["Heart", "Skin", "Lung", "Eye", "Immune_system", "Blood", "Brain", "DNA"],
-  "Earth and weather": ["Rainbow", "Volcano", "Snow", "Glacier", "Tide", "Geyser", "Lightning", "Tornado", "Coral_reef", "Cloud"],
-  "Science around you": ["Ice", "Rust", "Fire", "Electricity", "Friction", "Gravity", "Water", "Atom", "Magnet", "Light"],
+  "Earth and weather": ["Rainbow", "Volcano", "Snow", "Glacier", "Tide", "Geyser", "Lightning", "Tornado", "Cloud"],
+  "Science around you": ["Ice", "Rust", "Fire", "Electricity", "Friction", "Gravity", "Water", "Atom", "Magnet", "Light", "Prime_number", "Infinity", "Fibonacci_number"],
+  Scientists: ["Albert_Einstein", "Nikola_Tesla", "Ada_Lovelace", "Dmitri_Mendeleev", "Stephen_Hawking", "Marie_Curie", "Rosalind_Franklin", "Galileo_Galilei", "Charles_Darwin", "Isaac_Newton", "Alan_Turing", "Louis_Pasteur"],
   Inventions: ["Penicillin", "Telephone", "Internet", "Bicycle", "Printing_press", "Compass", "Wheel", "Light_bulb", "Refrigerator", "Paper", "Vaccine", "Camera"],
+  Technology: ["Laser", "Smartphone", "Battery", "Microwave_oven", "Global_Positioning_System", "Computer"],
   Food: ["Honey", "Chocolate", "Banana", "Rice", "Cheese", "Bread", "Popcorn", "Coffee", "Salt", "Yogurt"],
   Plants: ["Seed", "Photosynthesis", "Cactus", "Mushroom", "Bamboo", "Venus_flytrap", "Sunflower"],
-  Arts: ["Mona_Lisa", "Opera", "Origami", "Guitar", "Violin", "Piano", "Chess"],
-  Places: ["Pacific_Ocean", "Antarctica", "Sahara", "Dead_Sea", "Iceland", "Great_Barrier_Reef", "Mount_Everest", "Grand_Canyon", "Amazon_River"],
-  Technology: ["Laser", "Smartphone", "Battery", "Microwave_oven", "Global_Positioning_System", "Computer"],
+  Places: ["Pacific_Ocean", "Antarctica", "Sahara", "Dead_Sea", "Iceland", "Mount_Everest", "Grand_Canyon", "Amazon_River"],
+  Sport: ["Association_football", "Skiing", "Basketball", "Olympic_Games", "Swimming", "Tennis", "Judo", "Volleyball", "Marathon", "Cycling", "Table_tennis"],
+  Music: ["Piano", "Guitar", "Violin", "Opera", "Ludwig_van_Beethoven", "Jazz", "The_Beatles", "Drum", "Wolfgang_Amadeus_Mozart", "Orchestra"],
+  "Art and games": ["Mona_Lisa", "Origami", "Chess"],
 };
 
 /** Every topic with its theme, in a random order (a new order each time the feed opens). */
@@ -71,7 +75,7 @@ type Summary = {
 export const sharper = (url: string, width = 960) => url.replace(/\/(\d+)px-([^/]+)$/, (m, px, name) => (Number(px) < width ? `/${width}px-${name}` : m));
 
 /** The first few whole sentences, up to about `max` characters: enough to explain, short enough to read on one card. */
-export function shorten(text: string, max = 420): string {
+export function shorten(text: string, max = 290): string {
   const sentences = text.match(/[^.!?]+[.!?]+(\s+|$)/g) ?? [text];
   let out = "";
   for (const s of sentences) {

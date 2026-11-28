@@ -26,6 +26,27 @@ const FALLBACK = { main: "#6B6790", edge: "#4A4766", soft: "#E8E6F3" };
 
 export const subjectColor = (subject: string) => SUBJECT_COLORS[subject] ?? FALLBACK;
 
+/** A colour for each general-knowledge theme of the Discover feed, so those cards look like the lesson ones. */
+const THEME_COLORS: Record<string, { main: string; edge: string; soft: string }> = {
+  Space: { main: "#3B2F8F", edge: "#251C63", soft: "#E1DDF7" },
+  Animals: { main: "#D9822B", edge: "#A25E18", soft: "#FBE8D3" },
+  "Ocean life": { main: "#1C7FB8", edge: "#125A84", soft: "#D6ECF8" },
+  "Human body": { main: "#D6455D", edge: "#A02F43", soft: "#FADDE2" },
+  "Earth and weather": { main: "#2F9A6B", edge: "#1F6F4C", soft: "#D8F1E5" },
+  "Science around you": { main: "#6A4BD8", edge: "#4A31A6", soft: "#E6E0FA" },
+  Scientists: { main: "#8A5A2B", edge: "#62401E", soft: "#F1E4D6" },
+  Inventions: { main: "#C2570F", edge: "#8F3F0A", soft: "#F9E2D3" },
+  Technology: { main: "#2B6CB0", edge: "#1D4C80", soft: "#DCE9F7" },
+  Food: { main: "#B5476B", edge: "#85324E", soft: "#F6DEE6" },
+  Plants: { main: "#3F8F2F", edge: "#2C6620", soft: "#DDF0D8" },
+  Places: { main: "#0F8C8C", edge: "#0A6464", soft: "#D2F0F0" },
+  Sport: { main: "#E0533D", edge: "#A93B2A", soft: "#FBDDD8" },
+  Music: { main: "#9B3FB5", edge: "#712C85", soft: "#F1DDF6" },
+  "Art and games": { main: "#C9822B", edge: "#94601E", soft: "#F8E8D3" },
+};
+
+export const themeColor = (theme: string) => THEME_COLORS[theme] ?? FALLBACK;
+
 export const fonts = {
   display: "BricolageGrotesque_800ExtraBold",
   displayBold: "BricolageGrotesque_700Bold",

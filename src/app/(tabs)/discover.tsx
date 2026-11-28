@@ -12,7 +12,7 @@ import { GameButton } from "@/components/GameButton";
 import { pretty } from "@/lib/bank";
 import { useBank } from "@/lib/BankContext";
 import { fetchTopicCards, interleave, lessonFacts, topicQueue, type FeedCard } from "@/lib/feed";
-import { colors, fonts, radius, subjectColor } from "@/lib/theme";
+import { colors, fonts, radius, subjectColor, themeColor } from "@/lib/theme";
 
 /** A full-screen, swipe-up feed of facts: "Did you know?" cards from the lessons and Wikipedia cards with photos. */
 export default function Discover() {
@@ -49,11 +49,17 @@ export default function Discover() {
 
   const items = useMemo(() => interleave(lessons, wiki), [lessons, wiki]);
 
-  // FlatList needs this callback to never change, hence no dependencies.
-  const onViewable = useCallback(({ viewableItems }: { viewableItems: { index?: number | null }[] }) => {
-    const first = viewableItems[0];
-    if (first?.index != null) setActive(first.index);
-  }, []);
+  // FlatList refuses a viewability callback that changes after the first render. A lazy useState creates the
+  // pair exactly once (useCallback can be recreated, e.g. by a code reload during development).
+  const [viewabilityPairs] = useState(() => [
+    {
+      viewabilityConfig: { itemVisiblePercentThreshold: 60 },
+      onViewableItemsChanged: ({ viewableItems }: { viewableItems: { index?: number | null }[] }) => {
+        const first = viewableItems[0];
+        if (first?.index != null) setActive(first.index);
+      },
+    },
+  ]);
 
   // Fetch the next day of Wikipedia cards a few cards before running out.
   useEffect(() => {
@@ -76,8 +82,7 @@ export default function Discover() {
           decelerationRate="fast"
           showsVerticalScrollIndicator={false}
           getItemLayout={(_, index) => ({ length: height, offset: height * index, index })}
-          onViewableItemsChanged={onViewable}
-          viewabilityConfig={{ itemVisiblePercentThreshold: 60 }}
+          viewabilityConfigCallbackPairs={viewabilityPairs}
           windowSize={3}
           initialNumToRender={2}
           renderItem={({ item, index }) => (
@@ -137,7 +142,12 @@ function LessonCard({ card, active, insets }: { card: Extract<FeedCard, { kind: 
   );
 }
 
+/**
+ * A general-knowledge card, built like the lesson cards (same colours per theme, fonts and buttons)
+ * so the feed feels like one thing; the photo sits inside the card.
+ */
 function WikiCard({ card, active, insets }: { card: Extract<FeedCard, { kind: "wiki" }>; active: boolean; insets: Insets }) {
+  const c = themeColor(card.label);
   const reduce = useReducedMotion();
   const zoom = useSharedValue(1);
   useEffect(() => {
@@ -147,32 +157,30 @@ function WikiCard({ card, active, insets }: { card: Extract<FeedCard, { kind: "w
   const imageStyle = useAnimatedStyle(() => ({ transform: [{ scale: zoom.value }] }));
 
   return (
-    <View style={[styles.card, styles.wikiCard]}>
-      <View style={styles.photoWrap}>
-        {card.image ? (
-          <Animated.View style={[StyleSheet.absoluteFill, imageStyle]}>
-            <Image source={{ uri: card.image }} style={StyleSheet.absoluteFill} contentFit="cover" transition={300} alt={card.title} />
-          </Animated.View>
-        ) : null}
-      </View>
+    <View style={[styles.card, { backgroundColor: c.main, paddingTop: insets.top + 70, paddingBottom: insets.bottom + 40 }]}>
+      {active && <FloatingShapes subject={card.label} color="#FFFFFF" />}
       {active && (
-        <View style={[styles.wikiBody, { paddingBottom: insets.bottom + 40 }]}>
-          <Animated.Text entering={FadeInDown.duration(400)} style={styles.wikiLabel}>
-            {card.label}
+        <View style={styles.cardBody}>
+          <Animated.Text entering={FadeInDown.duration(400)} style={styles.kicker}>
+            Did you know?
           </Animated.Text>
-          <Animated.Text entering={FadeInDown.delay(100).duration(400)} style={styles.wikiTitle}>
-            {card.title}
+          <Animated.Text entering={FadeInDown.delay(80).duration(400)} style={styles.from}>
+            {`${card.label}: ${card.title}`}
           </Animated.Text>
-          <Animated.Text entering={FadeInDown.delay(200).duration(500)} style={styles.wikiText} numberOfLines={9}>
+          {card.image && (
+            <Animated.View entering={FadeInDown.delay(160).duration(450)} style={styles.photo}>
+              <Animated.View style={[StyleSheet.absoluteFill, imageStyle]}>
+                <Image source={{ uri: card.image }} style={StyleSheet.absoluteFill} contentFit="cover" transition={300} alt={card.title} />
+              </Animated.View>
+            </Animated.View>
+          )}
+          <Animated.Text entering={FadeInDown.delay(260).duration(500)} style={styles.factSmall}>
             {card.text}
           </Animated.Text>
-          {/* The card explains it on its own; the article is only there for the curious. */}
-          <Text style={styles.creditDark}>
-            From Simple English Wikipedia.{" "}
-            <Text style={styles.more} onPress={() => WebBrowser.openBrowserAsync(card.url).catch(() => {})} accessibilityRole="link">
-              Read more
-            </Text>
-          </Text>
+          <Animated.View entering={FadeInDown.delay(380).duration(450)} style={styles.actions}>
+            <GameButton label="Read more" onPress={() => WebBrowser.openBrowserAsync(card.url).catch(() => {})} color="#FFFFFF" edge={c.edge} textColor={c.edge} style={{ flex: 1 }} />
+          </Animated.View>
+          <Text style={styles.credit}>From Simple English Wikipedia</Text>
         </View>
       )}
     </View>
@@ -192,13 +200,8 @@ const styles = StyleSheet.create({
   from: { fontFamily: fonts.bodyBold, fontSize: 15, color: "rgba(255,255,255,0.85)", marginTop: 2 },
   fact: { fontFamily: fonts.displayBold, fontSize: 25, lineHeight: 33, color: "#FFFFFF", marginTop: 18 },
   actions: { flexDirection: "row", gap: 10, marginTop: 24 },
+  // General-knowledge cards: a rounded photo, and the explanation a little smaller than a lesson fact (it's longer).
+  photo: { height: 160, borderRadius: radius.card, overflow: "hidden", marginTop: 16, backgroundColor: "rgba(0,0,0,0.15)" },
+  factSmall: { fontFamily: fonts.displayBold, fontSize: 20, lineHeight: 27, color: "#FFFFFF", marginTop: 16 },
   credit: { fontFamily: fonts.body, fontSize: 13, color: "rgba(255,255,255,0.75)", marginTop: 14 },
-  wikiCard: { paddingHorizontal: 0, justifyContent: "flex-end", backgroundColor: colors.ink },
-  photoWrap: { position: "absolute", left: 0, right: 0, top: 0, bottom: "45%", overflow: "hidden", backgroundColor: "#2A2350" },
-  wikiBody: { paddingHorizontal: 22, paddingTop: 20, backgroundColor: colors.ink, borderTopLeftRadius: radius.card + 6, borderTopRightRadius: radius.card + 6, maxWidth: 680, width: "100%", alignSelf: "center" },
-  wikiLabel: { fontFamily: fonts.bodyBold, fontSize: 14, color: colors.xp },
-  wikiTitle: { fontFamily: fonts.display, fontSize: 30, color: "#FFFFFF", letterSpacing: -0.5, marginTop: 4 },
-  wikiText: { fontFamily: fonts.body, fontSize: 19, lineHeight: 27, color: "rgba(255,255,255,0.92)", marginTop: 10 },
-  creditDark: { fontFamily: fonts.body, fontSize: 13, color: "rgba(255,255,255,0.55)", marginTop: 14 },
-  more: { fontFamily: fonts.bodyBold, color: colors.xp, textDecorationLine: "underline" },
 });
