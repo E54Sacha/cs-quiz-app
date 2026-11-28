@@ -178,7 +178,8 @@ function WikiCard({ card, active, insets }: { card: Extract<FeedCard, { kind: "w
             {card.text}
           </Animated.Text>
           <Animated.View entering={FadeInDown.delay(380).duration(450)} style={styles.actions}>
-            <GameButton label="Read more" onPress={() => WebBrowser.openBrowserAsync(card.url).catch(() => {})} color="#FFFFFF" edge={c.edge} textColor={c.edge} style={{ flex: 1 }} />
+            <GameButton label="Quiz me on this" onPress={() => router.push({ pathname: "/play", params: { mode: "gk", theme: card.label } })} color="#FFFFFF" edge={c.edge} textColor={c.edge} style={{ flex: 1 }} />
+            <GameButton label="Read more" onPress={() => WebBrowser.openBrowserAsync(card.url).catch(() => {})} color={c.edge} edge="rgba(0,0,0,0.35)" textColor="#FFFFFF" style={{ flex: 1 }} />
           </Animated.View>
           <Text style={styles.credit}>From Simple English Wikipedia</Text>
         </View>

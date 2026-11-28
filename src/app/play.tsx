@@ -13,10 +13,11 @@ import { Figure } from "@/components/Figure";
 import { GameButton } from "@/components/GameButton";
 import { pretty } from "@/lib/bank";
 import { useBank } from "@/lib/BankContext";
+import { fetchThemeQuiz } from "@/lib/gk";
 import { DAILY_BONUS, XP_RIGHT, XP_WRONG } from "@/lib/progress";
 import { useProgress } from "@/lib/ProgressContext";
 import { buildDaily, buildReview, buildSession, buildShuffle, isRight, type Answer } from "@/lib/session";
-import { colors, fonts, radius, subjectColor } from "@/lib/theme";
+import { colors, fonts, radius, subjectColor, themeColor } from "@/lib/theme";
 import type { Question } from "@/lib/types";
 
 const KIND: Record<Question["type"], string> = {
@@ -32,7 +33,9 @@ const feel = (right: boolean) => {
 };
 
 export default function Play() {
-  const { subject = "", topic = "", mode } = useLocalSearchParams<{ subject?: string; topic?: string; mode?: string }>();
+  const { subject = "", topic = "", mode, theme = "" } = useLocalSearchParams<{ subject?: string; topic?: string; mode?: string; theme?: string }>();
+  // "gk": the automatic "Guess what it is" quiz of a general-knowledge theme (questions fetched from Wikipedia).
+  const gk = mode === "gk";
   // Topic rounds have a subject; review, daily and shuffle mix every subject.
   const mixed = mode === "review" || mode === "daily" || mode === "shuffle";
   const review = mode === "review";
@@ -46,8 +49,21 @@ export default function Play() {
   const [given, setGiven] = useState<Answer | null>(null);
   const [score, setScore] = useState(0);
   const [xp, setXp] = useState(0);
+  const [round, setRound] = useState(0); // bumped by "Play again" to fetch a new general-knowledge quiz
+  const [gkFailed, setGkFailed] = useState(false);
 
-  if (session === null && bank && ready) {
+  useEffect(() => {
+    if (!gk) return;
+    let alive = true;
+    fetchThemeQuiz(theme)
+      .then((qs) => alive && setSession(qs))
+      .catch(() => alive && setGkFailed(true));
+    return () => {
+      alive = false;
+    };
+  }, [gk, theme, round]);
+
+  if (session === null && bank && ready && !gk) {
     const all = bank.questions;
     setSession(
       mode === "review" ? buildReview(all, progress, today)
@@ -60,8 +76,8 @@ export default function Play() {
   const list = session ?? [];
   const question = list[index];
   const done = session !== null && index >= list.length;
-  const shownSubject = mixed ? (question?.subject ?? "cs") : subject;
-  const c = subjectColor(shownSubject);
+  const shownSubject = gk ? theme : mixed ? (question?.subject ?? "cs") : subject;
+  const c = gk ? themeColor(theme) : subjectColor(shownSubject);
 
   // Finishing the daily challenge gives its bonus (once a day: recordDaily ignores a second time).
   useEffect(() => {
@@ -86,7 +102,8 @@ export default function Play() {
   }
 
   function restart() {
-    setSession(null); // picked again on the next render, with the updated progress
+    setSession(null); // picked again on the next render (or fetched again for general knowledge), with the updated progress
+    if (gk) setRound((r) => r + 1);
     setIndex(0);
     setGiven(null);
     setScore(0);
@@ -107,7 +124,7 @@ export default function Play() {
           <View style={[styles.fill, { backgroundColor: c.main, width: `${list.length ? (answered / list.length) * 100 : 0}%` }]} />
         </View>
         <Text style={styles.topicLabel} numberOfLines={1}>
-          {mode === "review" ? "Review" : mode === "daily" ? "Daily" : mode === "shuffle" ? "Shuffle" : pretty(topic)}
+          {mode === "review" ? "Review" : mode === "daily" ? "Daily" : mode === "shuffle" ? "Shuffle" : gk ? theme : pretty(topic)}
         </Text>
       </View>
 
@@ -117,8 +134,9 @@ export default function Play() {
         <ScrollView contentContainerStyle={styles.body} keyboardShouldPersistTaps="handled">
           <Animated.View key={question.id} entering={FadeInDown.duration(380)}>
             {mixed && <Text style={[styles.from, { color: c.edge }]}>{`${pretty(question.subject)}: ${pretty(question.topic)}`}</Text>}
-            <Text style={styles.kind}>{KIND[question.type]}</Text>
-            <Text style={styles.question}>{question.question}</Text>
+            <Text style={styles.kind}>{gk ? "Guess what it is" : KIND[question.type]}</Text>
+            {/* Long questions (like the Wikipedia ones) get a smaller size so the answers stay on screen. */}
+            <Text style={[styles.question, question.question.length > 160 && styles.questionLong]}>{question.question}</Text>
             {question.figure && <Figure svg={question.figure} />}
           </Animated.View>
 
@@ -136,16 +154,22 @@ export default function Play() {
             </Animated.View>
           )}
 
-          <LessonLink title={question.lessonTitle} url={question.source} color={c.main} />
+          {/* For "Guess what it is", the link's title is the answer: only show it once the question is answered. */}
+          {(!gk || given !== null) && <LessonLink title={question.lessonTitle} url={question.source} color={c.main} />}
         </ScrollView>
       ) : session !== null ? (
         <View style={styles.body}>
-          <Text style={styles.question}>{review ? "Nothing to review today. Come back tomorrow, or practise a topic." : mixed ? "No questions loaded yet." : "No questions in this topic yet."}</Text>
+          <Text style={styles.question}>{review ? "Nothing to review today. Come back tomorrow, or practise a topic." : mixed ? "No questions loaded yet." : gk ? "Couldn't load questions for this theme. Check your connection." : "No questions in this topic yet."}</Text>
+          <GameButton label="Back" onPress={leave} style={{ marginTop: 16 }} />
+        </View>
+      ) : gkFailed ? (
+        <View style={styles.body}>
+          <Text style={styles.question}>Couldn&apos;t reach Wikipedia. Check your connection and try again.</Text>
           <GameButton label="Back" onPress={leave} style={{ marginTop: 16 }} />
         </View>
       ) : (
         <View style={styles.body}>
-          <Text style={styles.kind}>Loading…</Text>
+          <Text style={styles.kind}>{gk ? `Preparing a ${theme} quiz…` : "Loading…"}</Text>
         </View>
       )}
     </SafeAreaView>
@@ -282,6 +306,7 @@ const styles = StyleSheet.create({
   from: { fontFamily: fonts.bodyBold, fontSize: 14, marginTop: 8 },
   kind: { fontFamily: fonts.bodyBold, fontSize: 15, color: colors.muted, marginTop: 8 },
   question: { fontFamily: fonts.displayBold, fontSize: 24, lineHeight: 31, color: colors.ink, marginTop: 6 },
+  questionLong: { fontSize: 19, lineHeight: 26 },
   answers: { gap: 6, marginTop: 20 },
   input: { fontFamily: fonts.bodyBold, fontSize: 20, color: colors.ink, backgroundColor: colors.card, borderRadius: radius.button, borderWidth: 2, borderColor: colors.line, paddingHorizontal: 16, paddingVertical: 14, marginBottom: 6 },
   modelAnswer: { backgroundColor: colors.card, borderRadius: radius.card, borderWidth: 2, padding: 16 },

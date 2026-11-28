@@ -4,7 +4,7 @@ import type { Question } from "./types";
 
 export type FeedCard =
   | { kind: "lesson"; id: string; subject: string; topic: string; title: string; fact: string; figure?: string; source?: string }
-  | { kind: "wiki"; id: string; label: string; title: string; text: string; image?: string; url: string };
+  | { kind: "wiki"; id: string; label: string; title: string; text: string; image?: string; url: string; slug?: string };
 
 /** "Did you know?" cards: the explanations of the lesson questions are short, true facts. One per explanation. */
 export function lessonFacts(questions: Question[], random = Math.random): FeedCard[] {
@@ -86,12 +86,12 @@ export function shorten(text: string, max = 290): string {
 }
 
 /** One summary → one card, or null if it has no photo or too little text to explain anything. */
-export function cardFromSummary(summary: Summary, theme: string): FeedCard | null {
+export function cardFromSummary(summary: Summary, theme: string, slug?: string): FeedCard | null {
   const url = summary.content_urls?.mobile?.page ?? summary.content_urls?.desktop?.page;
   const text = (summary.extract ?? "").trim();
   if (summary.type !== "standard" || !summary.thumbnail || !url || text.length < 120) return null;
   const title = summary.titles?.normalized ?? summary.title ?? "";
-  return { kind: "wiki", id: `wiki:${title}`, label: theme, title, text: shorten(text), image: sharper(summary.thumbnail.source), url };
+  return { kind: "wiki", id: `wiki:${title}`, label: theme, title, text: shorten(text), image: sharper(summary.thumbnail.source), url, slug };
 }
 
 /** The cards for a few topics, fetched in parallel; a topic that fails is just skipped. */
@@ -103,7 +103,7 @@ export async function fetchTopicCards(topics: { theme: string; title: string }[]
         headers: { "Api-User-Agent": "Recall/1.0 (student revision game)" },
       });
       if (!response.ok) throw new Error(`${title}: ${response.status}`);
-      return cardFromSummary((await response.json()) as Summary, theme);
+      return cardFromSummary((await response.json()) as Summary, theme, title);
     }),
   );
   return results.flatMap((r) => (r.status === "fulfilled" && r.value ? [r.value] : []));
