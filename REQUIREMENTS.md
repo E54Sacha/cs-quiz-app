@@ -89,6 +89,7 @@ Each day ends on something you can demo.
 - [ ] Bank format (same schema as the lessons' quizzes) and a validation script: valid JSON, no duplicate IDs, every question has a source lesson that exists; a hook runs it after every change, and CI runs it too
 - [ ] The tutor writes one lesson per CS fundamentals topic (8 topics: architecture, algorithms, Big-O, operating systems, networking, databases, security, AI/ML)
 - [ ] `generate-questions` skill; generate ~100 questions from those lessons
+- [ ] A reviewed general-knowledge bank: ~10 questions per Discover theme, written from the Simple English Wikipedia articles (source = the article), playable as a "General knowledge" subject (added 2026-11-28; the automatic "Guess what it is" quiz already exists)
 - [ ] `question-reviewer` subagent; a test set with planted bad questions; run the reviewer on the bank and record the rejection rate
 - **Demo at the end of the day:** the reviewer rejects the planted bad questions, and the reviewed CS bank is playable in the game, each question with its lesson.
 
