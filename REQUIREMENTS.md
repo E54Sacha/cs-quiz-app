@@ -2,7 +2,7 @@
 
 > A revision game for web and phone, built once with Expo: quizzes from my tutor lessons plus a CS fundamentals bank, with spaced repetition, XP and streaks, and an AI reviewer that fact-checks the questions before they reach the game.
 
-**Time budget:** 4 days × 6 hours/day = 24 hours total · **Written:** 2026-11-27
+**Time budget:** 5 days × 6 hours/day = 30 hours total (a 5th day added on 2026-11-28 for the upgrades) · **Written:** 2026-11-27
 
 ## Goal and audience
 
@@ -23,8 +23,12 @@
 | | `generate-questions` skill + CS fundamentals bank (~100 questions, 8 topics) + validation script, hook and CI | 3 h |
 | | Tests: spaced repetition, scoring and answer checking (unit), a Playwright playtest of the web version | 2 h |
 | | Web deploy on Vercel, phone version through Expo Go, "Test your CS knowledge" button on the portfolio | 1.5 h |
+| 6 | A player can take a daily challenge (the same 10 random questions all day, bonus XP once a day) or a shuffle (a new random mix of 10 each time) | 1.5 h |
+| 7 | Quizzes feel alive: the question slides in and the answers pop in, a burst on a right answer and a shake on a wrong one, slow floating shapes themed by subject | 2.5 h |
+| 8 | Every question has a "Read the lesson" button that opens its tutor lesson (the tutor writes the lessons before their questions enter the bank) | 2 h |
+| 9 | A player can scroll a full-screen feed of facts, TikTok-style: "Did you know?" cards from the lessons and general-knowledge cards from Wikipedia with photos, each animated | 4 h |
 | | README, demo, deployment debugging (+20%) | 4 h |
-| | **Total** | **26 h** / 24 h budget (accepted: the last day may spill over) |
+| | **Total** | **36 h** / 30 h budget (the upgrades were added after scoping; accepted) |
 
 ## Nice-to-have (v1.1+)
 
@@ -60,10 +64,10 @@ Things you'll be tempted to add, but won't in this version:
 Each day ends on something you can demo.
 
 ### Day 1: Expo, real questions, first two modes
-- [ ] Install Expo Go on your phone; create the Expo app (TypeScript, Expo Router); run it on the web and on the phone
-- [ ] Toolkit: `lessons-sync` also writes `quizzes.json` (the list of all quizzes) when it publishes a lesson
-- [ ] Load the quiz list and quiz files from the lessons site, keep them for offline use
-- [ ] Subject and topic picker; a quiz screen for true/false and 4 choices, with the explanation after each answer
+- [x] Install Expo Go on your phone; create the Expo app (TypeScript, Expo Router); run it on the web and on the phone
+- [x] Toolkit: `lessons-sync` also writes `quizzes.json` (the list of all quizzes) when it publishes a lesson
+- [x] Load the quiz list and quiz files from the lessons site, keep them for offline use
+- [x] Subject and topic picker; a quiz screen for true/false and 4 choices, with the explanation after each answer
 - **Demo at the end of the day:** on the web and on the phone, pick "Networking" and answer real questions from your lessons.
 
 ### Day 2: All modes, spaced repetition, progress
@@ -73,13 +77,22 @@ Each day ends on something you can demo.
 - [x] Unit tests: box moves, review dates, streak across days, answer checking
 - **Demo at the end of the day:** answer a session, close the app, reopen it: XP and streak are kept, and the missed questions are in tomorrow's review (shown with a test that moves the date).
 
-### Day 3: The question pipeline
-- [ ] Bank format (same schema as the lessons' quizzes) and a validation script: valid JSON, no duplicate IDs, every question has a source; a hook runs it after every change, and CI runs it too
-- [ ] `generate-questions` skill; generate ~100 CS fundamentals questions over 8 topics (architecture, algorithms, Big-O, operating systems, networking, databases, security, AI/ML)
-- [ ] `question-reviewer` subagent; a test set with planted bad questions; run the reviewer on the bank and record the rejection rate
-- **Demo at the end of the day:** the reviewer rejects the planted bad questions, and the reviewed CS bank is playable in the game.
+### Day 3: Upgrades (added after testing on the phone)
+- [x] Subject cards all the same size
+- [x] Daily challenge and shuffle on the home screen
+- [x] Quiz animations: question entrance, right/wrong feedback, subject background (respecting "reduce motion")
+- [x] "Read the lesson" button under every question
+- [x] The facts feed: lesson cards + Wikipedia cards with photos, full-screen, swipe up
+- **Demo at the end of the day:** on the phone, take the daily challenge with the animations, open a lesson from a question, then scroll the facts feed.
 
-### Day 4: Ship
+### Day 4: The question pipeline
+- [ ] Bank format (same schema as the lessons' quizzes) and a validation script: valid JSON, no duplicate IDs, every question has a source lesson that exists; a hook runs it after every change, and CI runs it too
+- [ ] The tutor writes one lesson per CS fundamentals topic (8 topics: architecture, algorithms, Big-O, operating systems, networking, databases, security, AI/ML)
+- [ ] `generate-questions` skill; generate ~100 questions from those lessons
+- [ ] `question-reviewer` subagent; a test set with planted bad questions; run the reviewer on the bank and record the rejection rate
+- **Demo at the end of the day:** the reviewer rejects the planted bad questions, and the reviewed CS bank is playable in the game, each question with its lesson.
+
+### Day 5: Ship
 - [ ] Web version on Vercel; Playwright playtest of every mode in CI
 - [ ] Phone version shared through Expo Go (tested from another phone if possible)
 - [ ] "Test your CS knowledge" button on the portfolio, and the project card with `add-project-to-portfolio`
@@ -98,6 +111,9 @@ Every item must be testable by someone else.
 - [ ] XP, streak and mastery per topic survive closing and reopening the app
 - [ ] The reviewer rejects the planted bad questions of the test set (two right answers, wrong answer key), and its rejection rate on the CS bank is written in the README
 - [ ] The validation script passes in CI on every push
+- [ ] The daily challenge shows the same questions all day and gives its bonus once; shuffle gives a new mix
+- [ ] Every quiz question opens its lesson from "Read the lesson"
+- [ ] The facts feed scrolls card by card on the phone and on the web, with lesson facts and Wikipedia cards
 - [ ] README with a demo GIF, the pipeline diagram and how to run it; repo public; card on the portfolio
 
 ## Risks

@@ -1,5 +1,6 @@
 import { checkFillBlank } from "./answers";
 import { dueQuestions, type Progress } from "./progress";
+import { seededRandom } from "./random";
 import type { Question } from "./types";
 
 export const SESSION_SIZE = 10;
@@ -39,6 +40,21 @@ export function buildSession(questions: Question[], subject: string, topic: stri
 /** Today's review: every question due, from all subjects, in random order (up to REVIEW_SIZE). */
 export function buildReview(questions: Question[], progress: Progress, today: string, random = Math.random): Question[] {
   return shuffle(dueQuestions(questions, progress, today), random).slice(0, REVIEW_SIZE);
+}
+
+/**
+ * Today's daily challenge: 10 questions picked from every subject with a random generator seeded by the date,
+ * so it's the same set all day (and on every device with the same questions).
+ * Questions are sorted by id first, so the pick doesn't depend on the order they were loaded in.
+ */
+export function buildDaily(questions: Question[], day: string): Question[] {
+  const sorted = [...questions].sort((a, b) => a.id.localeCompare(b.id));
+  return shuffle(sorted, seededRandom(`daily:${day}`)).slice(0, SESSION_SIZE);
+}
+
+/** A new random mix of 10 questions from every subject. */
+export function buildShuffle(questions: Question[], random = Math.random): Question[] {
+  return shuffle(questions, random).slice(0, SESSION_SIZE);
 }
 
 export function isRight(question: Question, answer: Answer): boolean {

@@ -20,7 +20,19 @@ export type Progress = {
   cards: Record<string, Card>;
   xp: number;
   streak: { count: number; lastDay: string | null };
+  /** The last daily challenge finished (only one bonus per day) */
+  daily?: { day: string; score: number; total: number };
 };
+
+export const DAILY_BONUS = 20;
+
+/** Records a finished daily challenge; the bonus XP is only given the first time each day. */
+export function recordDaily(progress: Progress, day: string, score: number, total: number): Progress {
+  if (progress.daily?.day === day) return progress;
+  return { ...progress, xp: progress.xp + DAILY_BONUS, daily: { day, score, total } };
+}
+
+export const dailyDone = (progress: Progress, today: string) => progress.daily?.day === today;
 
 export const emptyProgress = (): Progress => ({ version: 1, cards: {}, xp: 0, streak: { count: 0, lastDay: null } });
 

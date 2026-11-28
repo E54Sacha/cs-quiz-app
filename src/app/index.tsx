@@ -6,7 +6,7 @@ import { GameButton } from "@/components/GameButton";
 import { MasteryBar } from "@/components/MasteryBar";
 import { pretty, topicsOf } from "@/lib/bank";
 import { useBank } from "@/lib/BankContext";
-import { currentStreak, dueQuestions, mastery, playedToday, weakestTopics } from "@/lib/progress";
+import { currentStreak, DAILY_BONUS, dailyDone, dueQuestions, mastery, playedToday, weakestTopics } from "@/lib/progress";
 import { useProgress } from "@/lib/ProgressContext";
 import { colors, fonts, radius, subjectColor } from "@/lib/theme";
 
@@ -61,6 +61,39 @@ export default function Home() {
           </View>
         )}
 
+        {ready && bank && bank.questions.length > 0 && (
+          <View style={styles.modes}>
+            <GameButton
+              label="Daily challenge"
+              accessibilityLabel={dailyDone(progress, today) ? `Daily challenge done today: ${progress.daily?.score} out of ${progress.daily?.total}` : `Daily challenge: 10 questions, ${DAILY_BONUS} XP bonus`}
+              onPress={() => router.push({ pathname: "/play", params: { mode: "daily" } })}
+              color={colors.xp}
+              edge="#B57F00"
+              style={styles.mode}
+              faceStyle={styles.modeFace}
+            >
+              <Text style={styles.modeTitle}>Daily challenge</Text>
+              <Text style={styles.modeMeta}>{dailyDone(progress, today) ? `Done: ${progress.daily?.score}/${progress.daily?.total}. New one tomorrow` : `10 questions, +${DAILY_BONUS} XP bonus`}</Text>
+            </GameButton>
+            <GameButton label="Shuffle" accessibilityLabel="Shuffle: 10 random questions from every subject" onPress={() => router.push({ pathname: "/play", params: { mode: "shuffle" } })} color={colors.card} edge={colors.line} style={styles.mode} faceStyle={styles.modeFace}>
+              <Text style={[styles.modeTitle, { color: colors.ink }]}>Shuffle</Text>
+              <Text style={[styles.modeMeta, { color: colors.muted }]}>A new random mix every time</Text>
+            </GameButton>
+          </View>
+        )}
+
+        {ready && bank && bank.questions.length > 0 && (
+          <GameButton label="Discover" accessibilityLabel="Discover: scroll through facts from your lessons and from Wikipedia" onPress={() => router.push("/feed")} color="#2A2350" edge="#000000" style={{ marginTop: 12 }}>
+            <View style={styles.discover}>
+              <View style={{ flex: 1 }}>
+                <Text style={styles.discoverTitle}>Discover</Text>
+                <Text style={styles.discoverMeta}>Swipe through facts from your lessons and from Wikipedia</Text>
+              </View>
+              <Text style={styles.discoverArrow}>↑</Text>
+            </View>
+          </GameButton>
+        )}
+
         {!bank ? (
           <View style={styles.center}>
             <ActivityIndicator color={colors.ink} />
@@ -90,6 +123,7 @@ export default function Home() {
                     edge={c.edge}
                     onPress={() => router.push({ pathname: "/subject", params: { s: subject } })}
                     style={styles.tile}
+                    faceStyle={styles.tileFace}
                   >
                     <Text style={styles.tileTitle}>{pretty(subject)}</Text>
                     <Text style={styles.tileMeta}>
@@ -156,10 +190,21 @@ const styles = StyleSheet.create({
   muted: { fontFamily: fonts.body, fontSize: 16, color: colors.muted, lineHeight: 22 },
   empty: { backgroundColor: colors.card, borderRadius: radius.card, padding: 20, marginTop: 20 },
   emptyTitle: { fontFamily: fonts.displayBold, fontSize: 22, color: colors.ink, marginBottom: 6 },
-  grid: { flexDirection: "row", flexWrap: "wrap", gap: 14 },
-  tile: { flexGrow: 1, flexBasis: 150 },
+  // Two equal columns; every card has the same height, whatever the length of its text.
+  grid: { flexDirection: "row", flexWrap: "wrap", justifyContent: "space-between", rowGap: 14 },
+  tile: { width: "48.3%" },
+  tileFace: { height: 156, justifyContent: "space-between" },
+  modes: { flexDirection: "row", gap: 12, marginTop: 14 },
+  mode: { flex: 1 },
+  modeFace: { height: 112, justifyContent: "space-between" },
+  modeTitle: { fontFamily: fonts.display, fontSize: 21, color: "#FFFFFF", letterSpacing: -0.3 },
+  modeMeta: { fontFamily: fonts.bodyBold, fontSize: 13, color: "rgba(255,255,255,0.92)", lineHeight: 18 },
+  discover: { flexDirection: "row", alignItems: "center", gap: 12 },
+  discoverTitle: { fontFamily: fonts.display, fontSize: 24, color: "#FFFFFF" },
+  discoverMeta: { fontFamily: fonts.body, fontSize: 14, color: "rgba(255,255,255,0.8)", marginTop: 2 },
+  discoverArrow: { fontFamily: fonts.display, fontSize: 30, color: colors.xp },
   tileTitle: { fontFamily: fonts.display, fontSize: 26, color: "#FFFFFF", letterSpacing: -0.5 },
-  tileMeta: { fontFamily: fonts.bodyBold, fontSize: 14, color: "rgba(255,255,255,0.88)", marginTop: 14 },
+  tileMeta: { fontFamily: fonts.bodyBold, fontSize: 14, color: "rgba(255,255,255,0.88)" },
   tileBar: { flexDirection: "row", alignItems: "center", gap: 8, marginTop: 10 },
   tilePct: { fontFamily: fonts.bodyBold, fontSize: 13, color: "#FFFFFF", minWidth: 36, textAlign: "right" },
   weakList: { gap: 4 },

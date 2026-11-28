@@ -1,16 +1,21 @@
 import * as Haptics from "expo-haptics";
 import { router, useLocalSearchParams } from "expo-router";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
+import Animated, { FadeIn, FadeInDown, useAnimatedStyle, useSharedValue, withSequence, withTiming } from "react-native-reanimated";
 import { SafeAreaView } from "react-native-safe-area-context";
+
+import { Burst } from "@/components/Burst";
+import { FloatingShapes } from "@/components/FloatingShapes";
+import { LessonLink } from "@/components/LessonLink";
 
 import { Figure } from "@/components/Figure";
 import { GameButton } from "@/components/GameButton";
 import { pretty } from "@/lib/bank";
 import { useBank } from "@/lib/BankContext";
-import { XP_RIGHT, XP_WRONG } from "@/lib/progress";
+import { DAILY_BONUS, XP_RIGHT, XP_WRONG } from "@/lib/progress";
 import { useProgress } from "@/lib/ProgressContext";
-import { buildReview, buildSession, isRight, type Answer } from "@/lib/session";
+import { buildDaily, buildReview, buildSession, buildShuffle, isRight, type Answer } from "@/lib/session";
 import { colors, fonts, radius, subjectColor } from "@/lib/theme";
 import type { Question } from "@/lib/types";
 
@@ -28,9 +33,13 @@ const feel = (right: boolean) => {
 
 export default function Play() {
   const { subject = "", topic = "", mode } = useLocalSearchParams<{ subject?: string; topic?: string; mode?: string }>();
+  // Topic rounds have a subject; review, daily and shuffle mix every subject.
+  const mixed = mode === "review" || mode === "daily" || mode === "shuffle";
   const review = mode === "review";
   const { bank } = useBank();
-  const { progress, ready, record, today } = useProgress();
+  const { progress, ready, record, finishDaily, today } = useProgress();
+  const shake = useSharedValue(0);
+  const shakeStyle = useAnimatedStyle(() => ({ transform: [{ translateX: shake.value }] }));
   // The questions are picked once when the session starts (answering must not reshuffle them).
   const [session, setSession] = useState<Question[] | null>(null);
   const [index, setIndex] = useState(0);
@@ -39,13 +48,25 @@ export default function Play() {
   const [xp, setXp] = useState(0);
 
   if (session === null && bank && ready) {
-    setSession(review ? buildReview(bank.questions, progress, today) : buildSession(bank.questions, subject, topic, progress, today));
+    const all = bank.questions;
+    setSession(
+      mode === "review" ? buildReview(all, progress, today)
+      : mode === "daily" ? buildDaily(all, today)
+      : mode === "shuffle" ? buildShuffle(all)
+      : buildSession(all, subject, topic, progress, today),
+    );
   }
 
   const list = session ?? [];
   const question = list[index];
   const done = session !== null && index >= list.length;
-  const c = subjectColor(review ? (question?.subject ?? "cs") : subject);
+  const shownSubject = mixed ? (question?.subject ?? "cs") : subject;
+  const c = subjectColor(shownSubject);
+
+  // Finishing the daily challenge gives its bonus (once a day: recordDaily ignores a second time).
+  useEffect(() => {
+    if (done && mode === "daily" && list.length > 0) finishDaily(score, list.length);
+  }, [done]); // eslint-disable-line react-hooks/exhaustive-deps
   const right = question && given !== null ? isRight(question, given) : false;
 
   function answer(value: Answer) {
@@ -56,6 +77,7 @@ export default function Play() {
     if (ok) setScore((s) => s + 1);
     setXp((x) => x + (ok ? XP_RIGHT : XP_WRONG));
     feel(ok);
+    if (!ok) shake.set(withSequence(withTiming(-10, { duration: 50 }), withTiming(10, { duration: 70 }), withTiming(-8, { duration: 70 }), withTiming(6, { duration: 70 }), withTiming(0, { duration: 50 }))); // .set(): the React Compiler-friendly way to change a shared value
   }
 
   function next() {
@@ -76,6 +98,7 @@ export default function Play() {
 
   return (
     <SafeAreaView style={styles.screen}>
+      {!done && <FloatingShapes key={shownSubject} subject={shownSubject} color={c.main} />}
       <View style={styles.top}>
         <Pressable onPress={leave} accessibilityRole="button" accessibilityLabel="Quit this session" hitSlop={12}>
           <Text style={styles.quit}>✕</Text>
@@ -84,33 +107,40 @@ export default function Play() {
           <View style={[styles.fill, { backgroundColor: c.main, width: `${list.length ? (answered / list.length) * 100 : 0}%` }]} />
         </View>
         <Text style={styles.topicLabel} numberOfLines={1}>
-          {review ? "Review" : pretty(topic)}
+          {mode === "review" ? "Review" : mode === "daily" ? "Daily" : mode === "shuffle" ? "Shuffle" : pretty(topic)}
         </Text>
       </View>
 
       {done && list.length > 0 ? (
-        <Summary score={score} total={list.length} xp={xp} review={review} color={c} onAgain={restart} onLeave={leave} />
+        <Summary score={score} total={list.length} xp={xp + (mode === "daily" && progress.daily?.day === today && progress.daily.total === list.length ? DAILY_BONUS : 0)} mode={mode} color={c} onAgain={restart} onLeave={leave} />
       ) : question ? (
         <ScrollView contentContainerStyle={styles.body} keyboardShouldPersistTaps="handled">
-          {review && <Text style={[styles.from, { color: c.edge }]}>{`${pretty(question.subject)}: ${pretty(question.topic)}`}</Text>}
-          <Text style={styles.kind}>{KIND[question.type]}</Text>
-          <Text style={styles.question}>{question.question}</Text>
-          {question.figure && <Figure svg={question.figure} />}
+          <Animated.View key={question.id} entering={FadeInDown.duration(380)}>
+            {mixed && <Text style={[styles.from, { color: c.edge }]}>{`${pretty(question.subject)}: ${pretty(question.topic)}`}</Text>}
+            <Text style={styles.kind}>{KIND[question.type]}</Text>
+            <Text style={styles.question}>{question.question}</Text>
+            {question.figure && <Figure svg={question.figure} />}
+          </Animated.View>
 
-          <AnswerArea key={question.id} question={question} given={given} onAnswer={answer} color={c} />
+          <Animated.View style={shakeStyle}>
+            <AnswerArea key={question.id} question={question} given={given} onAnswer={answer} color={c} />
+          </Animated.View>
+          {given !== null && right && <Burst key={`burst-${question.id}`} colors={[c.main, colors.xp, colors.right, "#FFFFFF"]} />}
 
           {given !== null && (
-            <View style={[styles.feedback, { backgroundColor: right ? colors.rightSoft : colors.wrongSoft }]} accessibilityLiveRegion="polite">
+            <Animated.View entering={FadeIn.duration(250)} style={[styles.feedback, { backgroundColor: right ? colors.rightSoft : colors.wrongSoft }]} accessibilityLiveRegion="polite">
               <Text style={[styles.verdict, { color: right ? colors.right : colors.wrong }]}>{verdict(question, right)}</Text>
               {question.type === "fill_blank" && !right && <Text style={styles.expected}>Answer: {question.answer}</Text>}
               <Text style={styles.explanation}>{question.explanation}</Text>
               <GameButton label={index + 1 < list.length ? "Next question" : "See my score"} onPress={next} color={c.main} edge={c.edge} textColor="#FFFFFF" style={{ marginTop: 14 }} />
-            </View>
+            </Animated.View>
           )}
+
+          <LessonLink title={question.lessonTitle} url={question.source} color={c.main} />
         </ScrollView>
       ) : session !== null ? (
         <View style={styles.body}>
-          <Text style={styles.question}>{review ? "Nothing to review today. Come back tomorrow, or practise a topic." : "No questions in this topic yet."}</Text>
+          <Text style={styles.question}>{review ? "Nothing to review today. Come back tomorrow, or practise a topic." : mixed ? "No questions loaded yet." : "No questions in this topic yet."}</Text>
           <GameButton label="Back" onPress={leave} style={{ marginTop: 16 }} />
         </View>
       ) : (
@@ -138,8 +168,10 @@ function AnswerArea({ question, given, onAnswer, color }: { question: Question; 
     case "true_false":
       return (
         <View style={styles.answers}>
-          {[true, false].map((value) => (
-            <ChoiceCard key={String(value)} label={value ? "True" : "False"} value={value} question={question} given={given} onPick={onAnswer} />
+          {[true, false].map((value, i) => (
+            <Animated.View key={String(value)} entering={FadeInDown.delay(140 + i * 80).duration(320)}>
+              <ChoiceCard label={value ? "True" : "False"} value={value} question={question} given={given} onPick={onAnswer} />
+            </Animated.View>
           ))}
         </View>
       );
@@ -147,7 +179,9 @@ function AnswerArea({ question, given, onAnswer, color }: { question: Question; 
       return (
         <View style={styles.answers}>
           {question.options.map((option, i) => (
-            <ChoiceCard key={i} label={option} value={i} question={question} given={given} onPick={onAnswer} />
+            <Animated.View key={i} entering={FadeInDown.delay(140 + i * 80).duration(320)}>
+              <ChoiceCard label={option} value={i} question={question} given={given} onPick={onAnswer} />
+            </Animated.View>
           ))}
         </View>
       );
@@ -215,7 +249,9 @@ function ChoiceCard({ label, value, question, given, onPick }: { label: string; 
   );
 }
 
-function Summary({ score, total, xp, review, color, onAgain, onLeave }: { score: number; total: number; xp: number; review: boolean; color: Color; onAgain: () => void; onLeave: () => void }) {
+function Summary({ score, total, xp, mode, color, onAgain, onLeave }: { score: number; total: number; xp: number; mode?: string; color: Color; onAgain: () => void; onLeave: () => void }) {
+  const review = mode === "review";
+  const daily = mode === "daily";
   const ratio = total ? score / total : 0;
   const message = ratio === 1 ? "Perfect round!" : ratio >= 0.7 ? "Nicely done." : ratio >= 0.4 ? "Getting there." : "Worth another go.";
   return (
@@ -228,8 +264,9 @@ function Summary({ score, total, xp, review, color, onAgain, onLeave }: { score:
         <Text style={styles.scoreXp}>+{xp} XP</Text>
       </View>
       <Text style={styles.summaryNote}>Missed questions come back in tomorrow&apos;s review; the ones you knew come back later.</Text>
-      {!review && <GameButton label="Play again" onPress={onAgain} color={color.main} edge={color.edge} textColor="#FFFFFF" style={{ marginTop: 16 }} />}
-      <GameButton label={review ? "Done" : "Choose another topic"} onPress={onLeave} style={{ marginTop: 10 }} />
+      {daily && <Text style={styles.summaryNote}>Daily challenge done: +{DAILY_BONUS} XP bonus. A new one tomorrow.</Text>}
+      {!review && !daily && <GameButton label={mode === "shuffle" ? "Shuffle again" : "Play again"} onPress={onAgain} color={color.main} edge={color.edge} textColor="#FFFFFF" style={{ marginTop: 16 }} />}
+      <GameButton label={review || daily || mode === "shuffle" ? "Back home" : "Choose another topic"} onPress={onLeave} style={{ marginTop: 10 }} />
     </View>
   );
 }

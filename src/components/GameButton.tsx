@@ -11,12 +11,14 @@ type Props = {
   textColor?: string;
   disabled?: boolean;
   style?: StyleProp<ViewStyle>;
+  /** Style for the coloured face itself (e.g. a fixed height so cards line up) */
+  faceStyle?: StyleProp<ViewStyle>;
   accessibilityLabel?: string;
   children?: React.ReactNode;
 };
 
 /** A chunky game button: it sits on a darker edge and sinks into it when pressed. */
-export function GameButton({ label, onPress, color = colors.card, edge = colors.line, textColor = colors.ink, disabled, style, accessibilityLabel, children }: Props) {
+export function GameButton({ label, onPress, color = colors.card, edge = colors.line, textColor = colors.ink, disabled, style, faceStyle, accessibilityLabel, children }: Props) {
   return (
     <Pressable
       onPress={onPress}
@@ -28,7 +30,7 @@ export function GameButton({ label, onPress, color = colors.card, edge = colors.
     >
       {({ pressed }) => (
         <View style={[styles.edge, { backgroundColor: edge }]}>
-          <View style={[styles.face, { backgroundColor: color, transform: [{ translateY: pressed && !disabled ? 0 : -5 }] }, disabled && styles.disabled]}>
+          <View style={[styles.face, { backgroundColor: color, transform: [{ translateY: pressed && !disabled ? 0 : -5 }] }, faceStyle, disabled && styles.disabled]}>
             {children ?? <Text style={[styles.label, { color: textColor }]}>{label}</Text>}
           </View>
         </View>
