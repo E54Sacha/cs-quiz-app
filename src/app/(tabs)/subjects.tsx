@@ -35,7 +35,7 @@ export default function Subjects() {
                 <GameButton
                   key={subject}
                   label={pretty(subject)}
-                  accessibilityLabel={`${pretty(subject)}: ${qs.length} questions in ${topics} topics, ${Math.round(m * 100)}% mastered`}
+                  accessibilityLabel={`${pretty(subject)}: ${qs.length} questions in ${topics} ${topics === 1 ? "topic" : "topics"}, ${Math.round(m * 100)}% mastered`}
                   color={c.main}
                   edge={c.edge}
                   onPress={() => router.push({ pathname: "/subject", params: { s: subject } })}

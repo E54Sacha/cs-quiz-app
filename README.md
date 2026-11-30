@@ -2,7 +2,7 @@
 
 > **Recall**, a revision game for web and phone built once with Expo: quizzes from my tutor lessons and a general-knowledge bank, spaced repetition, a daily challenge and a TikTok-style facts feed, with every question fact-checked by an AI reviewer before it reaches the game.
 
-**Play it:** <!-- TODO: live URL once deployed on Vercel -->
+**Play it:** https://cs-quiz-app-delta.vercel.app (works on a phone browser too)
 
 <img src="docs/demo.gif" alt="Recall on a phone: today's brain charge, a daily challenge question with feedback, the facts feed and the progress tab" width="300">
 
