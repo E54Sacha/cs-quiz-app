@@ -9,9 +9,9 @@
 - **What went well:** the reviewer caught 4/4 planted mistakes with no false alarm, and 8 tutor runs in parallel pushed to the lessons repo without a single git conflict.
 
 ### Toolkit changes
-- [ ] `scope-project`: a "try it on a real phone" checkpoint at the end of Day 1 and a polish/feedback slot (~15 % of the budget) before shipping, for every app (`skills/scope-project/SKILL.md` + `template.md` · S · patch)
-- [ ] Edit-guard hook: block shell commands that rewrite source files (.ts/.tsx/.js/.mjs/.py…) through `node -e`, heredoc scripts or `sed -i`, and tell Claude to use Edit/Write; data files (JSON, Markdown) stay allowed (`hooks/edit-guard.mjs` + `hooks.json` · M · minor)
-- [ ] Question pipeline: `generate-questions` validates the draft before the review and runs at most 3 agents at once; `question-reviewer` names questions by title (`Chess:q1`) instead of position (`skills/generate-questions/SKILL.md` + `agents/question-reviewer.md` · S · patch)
+- [x] `scope-project`: a "try it on a real phone" checkpoint at the end of Day 1 and a polish/feedback slot (~15 % of the budget) before shipping, for every app (`skills/scope-project/SKILL.md` + `template.md` · S · patch)
+- [x] Edit-guard hook: block shell commands that rewrite source files (.ts/.tsx/.js/.mjs/.py…) through `node -e`, heredoc scripts or `sed -i`, and tell Claude to use Edit/Write; data files (JSON, Markdown) stay allowed (`hooks/edit-guard.mjs` + `hooks.json` · M · minor)
+- [x] Question pipeline: `generate-questions` validates the draft before the review and runs at most 3 agents at once; `question-reviewer` names questions by title (`Chess:q1`) instead of position (`skills/generate-questions/SKILL.md` + `agents/question-reviewer.md` · S · patch)
 
 ### Ideas not chosen (for a later retro)
 - `record-demo` skill: the Playwright frame recipe and the phone-frame GIF script in the toolkit (M · minor).
