@@ -47,8 +47,9 @@ test("a general-knowledge round plays to the end and fills the brain", async ({ 
   await page.getByRole("button", { name: /^Space/ }).click();
   const kinds = await playSession(page);
   expect(kinds.length).toBe(5);
+  // Back to Today through the app, like a player (a page reload could race the save on a slow machine).
   await page.getByRole("button", { name: "Choose another topic" }).click();
-  await page.goto("/");
+  await page.getByRole("tab", { name: /Today/ }).or(page.getByRole("link", { name: /Today/ })).first().click();
   // Today's brain: more than 0 XP after the round (right answers give 10, wrong ones 2).
   await expect(page.getByText(/^[1-9]\d* \/ 50 XP$/)).toBeVisible();
 });
