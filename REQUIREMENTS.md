@@ -94,28 +94,28 @@ Each day ends on something you can demo.
 - **Demo at the end of the day:** the reviewer rejects the planted bad questions, and the reviewed CS bank is playable in the game, each question with its lesson.
 
 ### Day 5: Ship
-- [ ] Web version on Vercel; Playwright playtest of every mode in CI
-- [ ] Phone version shared through Expo Go (tested from another phone if possible)
-- [ ] "Test your CS knowledge" button on the portfolio, and the project card with `add-project-to-portfolio`
-- [ ] README with `write-readme` (pipeline diagram: lessons → generation → AI review → validation → game) and a demo GIF
-- [ ] Make the repo public with `/claude-dev-toolkit:go-public`
+- [x] Web version on Vercel; Playwright playtest of every mode in CI
+- [x] ~~Phone version shared through Expo Go~~ decided on 2026-11-30: the public demo is the web version (works in a phone browser) and the phone-frame GIF; Expo Go stays on my own phone
+- [x] "Test your CS knowledge" button on the portfolio, and the project card with `add-project-to-portfolio`
+- [x] README with `write-readme` (pipeline diagram: lessons → generation → AI review → validation → game) and a demo GIF
+- [x] Make the repo public with `/claude-dev-toolkit:go-public`
 - **Demo at the end of the day:** from the portfolio, open the game, play a review session on the web, then the same app on the phone.
 
 ## Definition of done
 
 Every item must be testable by someone else.
 
-- [ ] Anyone can open the web version from the portfolio, pick a topic and play true/false, 4 choices, fill in the blank and flashcards
-- [ ] The same app runs on my phone through Expo Go, with progress saved on the phone
-- [ ] Publishing a new tutor lesson makes its quiz appear in the game without changing the game's code
-- [ ] A missed question comes back in the next day's review (unit test with a moved date)
-- [ ] XP, streak and mastery per topic survive closing and reopening the app
-- [ ] The reviewer rejects the planted bad questions of the test set (two right answers, wrong answer key), and its rejection rate on the CS bank is written in the README
-- [ ] The validation script passes in CI on every push
-- [ ] The daily challenge shows the same questions all day and gives its bonus once; shuffle gives a new mix
-- [ ] Every quiz question opens its lesson from "Read the lesson"
-- [ ] The facts feed scrolls card by card on the phone and on the web, with lesson facts and Wikipedia cards
-- [ ] README with a demo GIF, the pipeline diagram and how to run it; repo public; card on the portfolio
+- [x] Anyone can open the web version from the portfolio, pick a topic and play true/false, 4 choices, fill in the blank and flashcards
+- [x] The same app runs on my phone through Expo Go, with progress saved on the phone
+- [x] Publishing a new tutor lesson makes its quiz appear in the game without changing the game's code
+- [x] A missed question comes back in the next day's review (unit test with a moved date)
+- [x] XP, streak and mastery per topic survive closing and reopening the app
+- [x] The reviewer rejects the planted bad questions of the test set (two right answers, wrong answer key), and its rejection rate on the CS bank is written in the README
+- [x] The validation script passes in CI on every push
+- [x] The daily challenge shows the same questions all day and gives its bonus once; shuffle gives a new mix
+- [x] Every quiz question opens its lesson from "Read the lesson"
+- [x] The facts feed scrolls card by card on the phone and on the web, with lesson facts and Wikipedia cards
+- [x] README with a demo GIF, the pipeline diagram and how to run it; repo public; card on the portfolio
 
 ## Risks
 
