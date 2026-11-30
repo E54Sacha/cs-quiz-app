@@ -105,7 +105,8 @@ async function fromNetwork(): Promise<{ questions: Question[]; subjects: Record<
 export async function loadLessons(): Promise<Bank> {
   const bundled = questionsFromBank(generalKnowledge as BankFile);
   const lessons = await loadLessonQuestions();
-  return { ...lessons, questions: [...lessons.questions, ...bundled], subjects: { ...BUNDLED_SUBJECTS, ...lessons.subjects } };
+  // The game's own description of its bank wins over the lessons site's one.
+  return { ...lessons, questions: [...lessons.questions, ...bundled], subjects: { ...lessons.subjects, ...BUNDLED_SUBJECTS } };
 }
 
 async function loadLessonQuestions(): Promise<Bank> {
