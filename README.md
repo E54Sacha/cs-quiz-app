@@ -79,10 +79,12 @@ docs/REVIEW.md         what the reviewer caught
 
 ## What I learned
 
-<!-- TODO: check these are true for you, and rewrite them in your own words -->
-- **Cross-platform with Expo:** one React Native codebase for web and phone; the hard parts were platform details (haptics only on phones, a page prerendered at build time, a list callback that must never change).
-- **Spaced repetition:** Leitner boxes are a small algorithm with big effects; testing it meant passing the date in so a test can "move to tomorrow".
-- **Never trust generated content without a check:** the reviewer found real errors, including one copied from Wikipedia itself, and a planted test set proved it catches what it should.
+- **One codebase, two platforms:** with Expo / React Native the same code runs as a website (static export on Vercel) and on my iPhone (Expo Go); a few things only exist on phones (vibration), so the code checks the platform.
+- **Spaced repetition:** with Leitner boxes, a missed question goes back to box 1 and returns tomorrow, a known one moves up and waits 2, 4, 8, then 16 days. I test it by passing the date in, so a test can "move to tomorrow".
+- **Never trust generated content without a check:** the reviewer caught 4/4 planted mistakes, and a real error copied from Wikipedia ("Galileo discovered Jupiter in 1610": it was his discovery of its moons).
+- **Screens stay mounted:** tests found every element twice and the feed crashed after a reload, because the app keeps previous screens alive and FlatList refuses a callback that changes. The fixes: look only inside the visible screen, and create the callback once.
+
+More in [LEARNINGS.md](LEARNINGS.md).
 
 ## What I'd do differently
 
