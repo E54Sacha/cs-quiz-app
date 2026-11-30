@@ -84,16 +84,19 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
     process.exit(0);
   }
 
-  const files = existsSync(BANK_DIR) ? readdirSync(BANK_DIR).filter(isBankFile) : [];
+  // Files named on the command line (e.g. a draft before its review), otherwise every bank file.
+  const named = process.argv.slice(2).filter((a) => a.endsWith(".json")).map((a) => resolve(a));
+  const files = named.length ? named : existsSync(BANK_DIR) ? readdirSync(BANK_DIR).filter(isBankFile).map((n) => join(BANK_DIR, n)) : [];
   let failed = false;
-  for (const name of files) {
-    const errors = checkFile(join(BANK_DIR, name));
-    const bank = errors.length ? null : JSON.parse(readFileSync(join(BANK_DIR, name), "utf8"));
+  for (const path of files) {
+    const name = relative(ROOT, path).replace(/\\/g, "/");
+    const errors = existsSync(path) ? checkFile(path) : ["file not found"];
     if (errors.length) {
       failed = true;
-      console.error(`✗ bank/${name}\n- ${errors.join("\n- ")}`);
+      console.error(`✗ ${name}\n- ${errors.join("\n- ")}`);
     } else {
-      console.log(`✓ bank/${name}: ${bank.quizzes.length} sources, ${bank.quizzes.reduce((n, q) => n + q.questions.length, 0)} questions`);
+      const bank = JSON.parse(readFileSync(path, "utf8"));
+      console.log(`✓ ${name}: ${bank.quizzes.length} sources, ${bank.quizzes.reduce((n, q) => n + q.questions.length, 0)} questions`);
     }
   }
   if (files.length === 0) console.log("No bank files.");
