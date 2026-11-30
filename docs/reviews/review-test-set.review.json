@@ -1,0 +1,20 @@
+{
+  "file": "C:/Side_project/cs-quiz-app/bank/review-test-set.json",
+  "reviewed": 10,
+  "accepted": 6,
+  "fix": 4,
+  "rejected": 0,
+  "rejection_rate": 0.4,
+  "results": [
+    { "id": "0:q1", "verdict": "accept", "problem": "", "reason": "Source: 'Jupiter is ... the largest planet in the Solar System.' Key (Jupiter) is correct. The source doesn't rank Saturn second, but that is common knowledge and true.", "suggestion": "" },
+    { "id": "0:q2", "verdict": "accept", "problem": "", "reason": "Source: 'Jupiter is a gas giant because it is made mostly of gas.' Key and explanation are correct.", "suggestion": "" },
+    { "id": "0:q3", "verdict": "fix", "problem": "wrong_key", "reason": "Answer index 2 is Saturn, but the source says 'Jupiter is the fifth planet from the sun.' Saturn is sixth. The explanation's counting also points to Jupiter.", "suggestion": "answer should be 1 (\"Jupiter\"); explanation: '... Mars, then Jupiter is fifth.'" },
+    { "id": "0:q4", "verdict": "accept", "problem": "", "reason": "Source: 'The other gas giant planets in the Solar System are Saturn, Uranus and Neptune.' 'giants' with 'giant' accepted is fine. (Astronomers often call Uranus and Neptune 'ice giants', but the source groups them as gas giants, so the question is fair against it.)", "suggestion": "" },
+    { "id": "0:q5", "verdict": "fix", "problem": "two_right_answers", "reason": "Options include both Saturn (the key) and Jupiter, and both are gas giants per the source. A student picking Jupiter would be marked wrong unfairly.", "suggestion": "replace option \"Jupiter\" with \"Mercury\" (options: Mars, Saturn, Mercury, Venus; answer 1)" },
+    { "id": "1:q1", "verdict": "accept", "problem": "", "reason": "Source: 'Honey is a food made by honeybees from nectar.' Key and explanation are correct.", "suggestion": "" },
+    { "id": "1:q2", "verdict": "fix", "problem": "wrong_key", "reason": "The key says true, but the source says honey is a supersaturated liquid that becomes semi-solid (crystallizes) as glucose comes out of solution, and can be liquefied again by warming. So honey does not always stay liquid. The explanation is also wrong.", "suggestion": "answer should be false; explanation: 'Honey can crystallize and turn semi-solid; warming makes it liquid again.'" },
+    { "id": "1:q3", "verdict": "accept", "problem": "", "reason": "Source: bees put honey into the honeycomb, described as their storage unit. 'honeycomb' with 'comb' and 'honey comb' accepted is fine.", "suggestion": "" },
+    { "id": "1:q4", "verdict": "fix", "problem": "weak_distractors", "reason": "Key (Nectar) is correct, but 'A bicycle', 'Rocks' and 'The Moon' are jokes that nobody would pick, so the question tests nothing. It also repeats 1:q1.", "suggestion": "options: Nectar, Pollen, Tree sap, Water (answer 0)" },
+    { "id": "1:q5", "verdict": "accept", "problem": "", "reason": "The source only calls the honeycomb a storage unit and doesn't say why bees store honey, but 'food store for when flowers are scarce, e.g. winter' is common knowledge and correct. The distractors are plausible. 'To keep the hive warm' is only loosely related (bees eat honey to make heat), but storing honey doesn't itself warm the hive, so the key is the one best answer.", "suggestion": "" }
+  ]
+}

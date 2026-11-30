@@ -2,6 +2,7 @@
 // The lessons are kept on the device, so the game still works offline after the first load.
 import AsyncStorage from "@react-native-async-storage/async-storage";
 
+import generalKnowledge from "../../bank/general-knowledge.json";
 import type { Manifest, ManifestEntry, Question } from "./types";
 
 export const LESSONS_URL = "https://e54sacha.github.io/lessons/";
@@ -58,6 +59,34 @@ export function questionsFromQuiz(quiz: Raw, entry: ManifestEntry): Question[] {
   return list.map((q) => normalize(q, meta)).filter((q): q is Question => q !== null);
 }
 
+type BankFile = { version: number; quizzes: { subject: string; topic: string; title: string; source: string; questions: Raw[] }[] };
+
+const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+
+/**
+ * The questions bundled with the app (bank/*.json): written by the generate-questions skill and checked by the
+ * question-reviewer subagent. Each one links to its source article, like lesson questions link to their lesson.
+ */
+export function questionsFromBank(bank: BankFile): Question[] {
+  return bank.quizzes.flatMap((quiz) =>
+    quiz.questions
+      .map((q) =>
+        normalize(q, {
+          lessonId: `bank/${slug(quiz.subject)}/${slug(quiz.topic)}/${slug(quiz.title)}`,
+          subject: quiz.subject,
+          topic: quiz.topic,
+          lessonTitle: `${quiz.title} (Simple English Wikipedia)`,
+          source: quiz.source,
+        }),
+      )
+      .filter((q): q is Question => q !== null),
+  );
+}
+
+export const BUNDLED_SUBJECTS: Record<string, string> = {
+  "general-knowledge": "General knowledge: science, nature, people and places",
+};
+
 async function fetchJson<T>(url: string): Promise<T> {
   const response = await fetch(url, { cache: "no-store" });
   if (!response.ok) throw new Error(`${url}: ${response.status}`);
@@ -72,8 +101,14 @@ async function fromNetwork(): Promise<{ questions: Question[]; subjects: Record<
   return { questions, subjects: manifest.subjects };
 }
 
-/** Lessons from the site (saved for next time), or the saved copy when offline. */
+/** Lessons from the site (saved for next time) or the saved copy when offline, plus the bundled bank (always there). */
 export async function loadLessons(): Promise<Bank> {
+  const bundled = questionsFromBank(generalKnowledge as BankFile);
+  const lessons = await loadLessonQuestions();
+  return { ...lessons, questions: [...lessons.questions, ...bundled], subjects: { ...BUNDLED_SUBJECTS, ...lessons.subjects } };
+}
+
+async function loadLessonQuestions(): Promise<Bank> {
   try {
     const fresh = await fromNetwork();
     AsyncStorage.setItem(CACHE_KEY, JSON.stringify(fresh)).catch(() => {});

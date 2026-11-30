@@ -42,7 +42,10 @@ export default function Subjects() {
                   style={styles.tile}
                   faceStyle={styles.tileFace}
                 >
-                  <Text style={styles.tileTitle}>{pretty(subject)}</Text>
+                  {/* Long names ("General knowledge") get a smaller size so they don't break in the middle of a word. */}
+                  <Text style={[styles.tileTitle, pretty(subject).length > 10 && styles.tileTitleLong]} numberOfLines={2}>
+                    {pretty(subject)}
+                  </Text>
                   <Text style={styles.tileMeta}>
                     {qs.length} questions, {topics} {topics === 1 ? "topic" : "topics"}
                   </Text>
@@ -72,6 +75,7 @@ const styles = StyleSheet.create({
   tile: { width: "48.3%" },
   tileFace: { height: 156, justifyContent: "space-between" },
   tileTitle: { fontFamily: fonts.display, fontSize: 26, color: "#FFFFFF", letterSpacing: -0.5 },
+  tileTitleLong: { fontSize: 20, lineHeight: 23 },
   tileMeta: { fontFamily: fonts.bodyBold, fontSize: 14, color: "rgba(255,255,255,0.88)" },
   tileBar: { flexDirection: "row", alignItems: "center", gap: 8 },
   tilePct: { fontFamily: fonts.bodyBold, fontSize: 13, color: "#FFFFFF", minWidth: 36, textAlign: "right" },

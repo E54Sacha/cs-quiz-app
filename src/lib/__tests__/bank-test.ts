@@ -1,4 +1,4 @@
-import { normalize, pretty, questionsFromQuiz, topicsOf } from "../bank";
+import { normalize, pretty, questionsFromBank, questionsFromQuiz, topicsOf } from "../bank";
 import { emptyProgress, recordAnswer } from "../progress";
 import { buildReview, buildSession, isRight, shuffle } from "../session";
 
@@ -77,5 +77,27 @@ describe("sessions", () => {
     expect(topicsOf(qs, "cs")).toEqual([{ topic: "networking", count: 13 }]);
     expect(pretty("web-development")).toBe("Web development");
     expect(pretty("cs")).toBe("CS");
+  });
+});
+
+describe("bundled bank", () => {
+  it("turns bank quizzes into questions linked to their source article", () => {
+    const qs = questionsFromBank({
+      version: 1,
+      quizzes: [
+        {
+          subject: "general-knowledge",
+          topic: "Space",
+          title: "Black hole",
+          source: "https://simple.wikipedia.org/wiki/Black_hole",
+          questions: [
+            { id: "q1", type: "true_false", question: "Can light escape a black hole?", answer: false, explanation: "Nothing escapes, not even light." },
+            { id: "q2", type: "true_false", question: "Broken", answer: "yes", explanation: "E" },
+          ],
+        },
+      ],
+    });
+    expect(qs).toHaveLength(1); // the broken one is skipped
+    expect(qs[0]).toMatchObject({ id: "bank/general-knowledge/space/black-hole#q1", subject: "general-knowledge", topic: "Space", source: "https://simple.wikipedia.org/wiki/Black_hole" });
   });
 });

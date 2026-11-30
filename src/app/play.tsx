@@ -154,8 +154,8 @@ export default function Play() {
             </Animated.View>
           )}
 
-          {/* For "Guess what it is", the link's title is the answer: only show it once the question is answered. */}
-          {(!gk || given !== null) && <LessonLink title={question.lessonTitle} url={question.source} color={c.main} />}
+          {/* A Wikipedia article's title can be the answer ("Jupiter"): for general knowledge, show the link only once answered. */}
+          {(question.subject !== "general-knowledge" || given !== null) && <LessonLink title={question.lessonTitle} url={question.source} color={c.main} />}
         </ScrollView>
       ) : session !== null ? (
         <View style={styles.body}>

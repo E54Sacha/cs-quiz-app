@@ -1,0 +1,465 @@
+{
+  "file": "C:/Side_project/lessons/cs/{networking/how-the-internet-works,databases/relational-databases-and-sql,security/security-basics,ai-ml/machine-learning-basics}.quiz.json",
+  "reviewed": 65,
+  "accepted": 62,
+  "fix": 3,
+  "rejected": 0,
+  "rejection_rate": 0.046,
+  "results": [
+    {
+      "id": "how-the-internet-works:q1",
+      "verdict": "fix",
+      "problem": "other",
+      "reason": "The accept list includes plain \"address\", which gives credit without the key term the question tests (IP address).",
+      "suggestion": "remove \"address\" from accept"
+    },
+    {
+      "id": "how-the-internet-works:q2",
+      "verdict": "accept",
+      "problem": "",
+      "reason": "Correct key, consistent with the lesson, fair wording.",
+      "suggestion": ""
+    },
+    {
+      "id": "how-the-internet-works:q3",
+      "verdict": "accept",
+      "problem": "",
+      "reason": "Correct key, consistent with the lesson, fair wording.",
+      "suggestion": ""
+    },
+    {
+      "id": "how-the-internet-works:q4",
+      "verdict": "accept",
+      "problem": "",
+      "reason": "Correct key, consistent with the lesson, fair wording.",
+      "suggestion": ""
+    },
+    {
+      "id": "how-the-internet-works:q5",
+      "verdict": "accept",
+      "problem": "",
+      "reason": "Correct key, consistent with the lesson, fair wording.",
+      "suggestion": ""
+    },
+    {
+      "id": "how-the-internet-works:q6",
+      "verdict": "accept",
+      "problem": "",
+      "reason": "Correct key, consistent with the lesson, fair wording.",
+      "suggestion": ""
+    },
+    {
+      "id": "how-the-internet-works:q7",
+      "verdict": "accept",
+      "problem": "",
+      "reason": "Correct key, consistent with the lesson, fair wording.",
+      "suggestion": ""
+    },
+    {
+      "id": "how-the-internet-works:q8",
+      "verdict": "accept",
+      "problem": "",
+      "reason": "Correct key, consistent with the lesson, fair wording.",
+      "suggestion": ""
+    },
+    {
+      "id": "how-the-internet-works:q9",
+      "verdict": "accept",
+      "problem": "",
+      "reason": "Correct key, consistent with the lesson, fair wording.",
+      "suggestion": ""
+    },
+    {
+      "id": "how-the-internet-works:q10",
+      "verdict": "accept",
+      "problem": "",
+      "reason": "Correct key, consistent with the lesson, fair wording.",
+      "suggestion": ""
+    },
+    {
+      "id": "how-the-internet-works:q11",
+      "verdict": "accept",
+      "problem": "",
+      "reason": "Correct key, consistent with the lesson, fair wording.",
+      "suggestion": ""
+    },
+    {
+      "id": "how-the-internet-works:q12",
+      "verdict": "fix",
+      "problem": "wrong_explanation",
+      "reason": "The statement is true, but the explanation says the DNS lookup 'always' comes first. It is skipped when the IP is already cached or typed directly.",
+      "suggestion": "explanation: \"TCP connects to an IP address and a port, so the browser first gets the IP, usually through a DNS lookup (unless it is already cached).\""
+    },
+    {
+      "id": "how-the-internet-works:q13",
+      "verdict": "accept",
+      "problem": "",
+      "reason": "Correct key, consistent with the lesson, fair wording.",
+      "suggestion": ""
+    },
+    {
+      "id": "how-the-internet-works:q14",
+      "verdict": "accept",
+      "problem": "",
+      "reason": "Correct key, consistent with the lesson, fair wording.",
+      "suggestion": ""
+    },
+    {
+      "id": "how-the-internet-works:q15",
+      "verdict": "accept",
+      "problem": "",
+      "reason": "Correct key, consistent with the lesson, fair wording.",
+      "suggestion": ""
+    },
+    {
+      "id": "how-the-internet-works:q16",
+      "verdict": "accept",
+      "problem": "",
+      "reason": "Correct key, consistent with the lesson, fair wording.",
+      "suggestion": ""
+    },
+    {
+      "id": "relational-databases-and-sql:q1",
+      "verdict": "accept",
+      "problem": "",
+      "reason": "Correct key, consistent with the lesson, fair wording.",
+      "suggestion": ""
+    },
+    {
+      "id": "relational-databases-and-sql:q2",
+      "verdict": "accept",
+      "problem": "",
+      "reason": "Correct key, consistent with the lesson, fair wording.",
+      "suggestion": ""
+    },
+    {
+      "id": "relational-databases-and-sql:q3",
+      "verdict": "accept",
+      "problem": "",
+      "reason": "Correct key, consistent with the lesson, fair wording.",
+      "suggestion": ""
+    },
+    {
+      "id": "relational-databases-and-sql:q4",
+      "verdict": "accept",
+      "problem": "",
+      "reason": "Correct key, consistent with the lesson, fair wording.",
+      "suggestion": ""
+    },
+    {
+      "id": "relational-databases-and-sql:q5",
+      "verdict": "accept",
+      "problem": "",
+      "reason": "Correct key, consistent with the lesson, fair wording.",
+      "suggestion": ""
+    },
+    {
+      "id": "relational-databases-and-sql:q6",
+      "verdict": "accept",
+      "problem": "",
+      "reason": "Correct key, consistent with the lesson, fair wording.",
+      "suggestion": ""
+    },
+    {
+      "id": "relational-databases-and-sql:q7",
+      "verdict": "accept",
+      "problem": "",
+      "reason": "Correct key, consistent with the lesson, fair wording.",
+      "suggestion": ""
+    },
+    {
+      "id": "relational-databases-and-sql:q8",
+      "verdict": "accept",
+      "problem": "",
+      "reason": "Correct key, consistent with the lesson, fair wording.",
+      "suggestion": ""
+    },
+    {
+      "id": "relational-databases-and-sql:q9",
+      "verdict": "accept",
+      "problem": "",
+      "reason": "Correct key, consistent with the lesson, fair wording.",
+      "suggestion": ""
+    },
+    {
+      "id": "relational-databases-and-sql:q10",
+      "verdict": "accept",
+      "problem": "",
+      "reason": "Correct key, consistent with the lesson, fair wording.",
+      "suggestion": ""
+    },
+    {
+      "id": "relational-databases-and-sql:q11",
+      "verdict": "accept",
+      "problem": "",
+      "reason": "Correct key, consistent with the lesson, fair wording.",
+      "suggestion": ""
+    },
+    {
+      "id": "relational-databases-and-sql:q12",
+      "verdict": "accept",
+      "problem": "",
+      "reason": "Correct key, consistent with the lesson, fair wording.",
+      "suggestion": ""
+    },
+    {
+      "id": "relational-databases-and-sql:q13",
+      "verdict": "accept",
+      "problem": "",
+      "reason": "Correct key, consistent with the lesson, fair wording.",
+      "suggestion": ""
+    },
+    {
+      "id": "relational-databases-and-sql:q14",
+      "verdict": "accept",
+      "problem": "",
+      "reason": "Correct key, consistent with the lesson, fair wording.",
+      "suggestion": ""
+    },
+    {
+      "id": "relational-databases-and-sql:q15",
+      "verdict": "accept",
+      "problem": "",
+      "reason": "Correct key, consistent with the lesson, fair wording.",
+      "suggestion": ""
+    },
+    {
+      "id": "relational-databases-and-sql:q16",
+      "verdict": "accept",
+      "problem": "",
+      "reason": "Correct key, consistent with the lesson, fair wording.",
+      "suggestion": ""
+    },
+    {
+      "id": "security-basics:q1",
+      "verdict": "accept",
+      "problem": "",
+      "reason": "Correct key, consistent with the lesson, fair wording.",
+      "suggestion": ""
+    },
+    {
+      "id": "security-basics:q2",
+      "verdict": "accept",
+      "problem": "",
+      "reason": "Correct key, consistent with the lesson, fair wording.",
+      "suggestion": ""
+    },
+    {
+      "id": "security-basics:q3",
+      "verdict": "accept",
+      "problem": "",
+      "reason": "Correct key, consistent with the lesson, fair wording.",
+      "suggestion": ""
+    },
+    {
+      "id": "security-basics:q4",
+      "verdict": "accept",
+      "problem": "",
+      "reason": "Correct key, consistent with the lesson, fair wording.",
+      "suggestion": ""
+    },
+    {
+      "id": "security-basics:q5",
+      "verdict": "accept",
+      "problem": "",
+      "reason": "Correct key, consistent with the lesson, fair wording.",
+      "suggestion": ""
+    },
+    {
+      "id": "security-basics:q6",
+      "verdict": "accept",
+      "problem": "",
+      "reason": "Correct key, consistent with the lesson, fair wording.",
+      "suggestion": ""
+    },
+    {
+      "id": "security-basics:q7",
+      "verdict": "accept",
+      "problem": "",
+      "reason": "Correct key, consistent with the lesson, fair wording.",
+      "suggestion": ""
+    },
+    {
+      "id": "security-basics:q8",
+      "verdict": "accept",
+      "problem": "",
+      "reason": "Correct key, consistent with the lesson, fair wording.",
+      "suggestion": ""
+    },
+    {
+      "id": "security-basics:q9",
+      "verdict": "accept",
+      "problem": "",
+      "reason": "Correct key, consistent with the lesson, fair wording.",
+      "suggestion": ""
+    },
+    {
+      "id": "security-basics:q10",
+      "verdict": "accept",
+      "problem": "",
+      "reason": "Correct key, consistent with the lesson, fair wording.",
+      "suggestion": ""
+    },
+    {
+      "id": "security-basics:q11",
+      "verdict": "accept",
+      "problem": "",
+      "reason": "Correct key, consistent with the lesson, fair wording.",
+      "suggestion": ""
+    },
+    {
+      "id": "security-basics:q12",
+      "verdict": "accept",
+      "problem": "",
+      "reason": "Correct key, consistent with the lesson, fair wording.",
+      "suggestion": ""
+    },
+    {
+      "id": "security-basics:q13",
+      "verdict": "accept",
+      "problem": "",
+      "reason": "Correct key, consistent with the lesson, fair wording.",
+      "suggestion": ""
+    },
+    {
+      "id": "security-basics:q14",
+      "verdict": "accept",
+      "problem": "",
+      "reason": "Correct key, consistent with the lesson, fair wording.",
+      "suggestion": ""
+    },
+    {
+      "id": "security-basics:q15",
+      "verdict": "accept",
+      "problem": "",
+      "reason": "Correct key, consistent with the lesson, fair wording.",
+      "suggestion": ""
+    },
+    {
+      "id": "machine-learning-basics:q1",
+      "verdict": "accept",
+      "problem": "",
+      "reason": "Correct key, consistent with the lesson, fair wording.",
+      "suggestion": ""
+    },
+    {
+      "id": "machine-learning-basics:q2",
+      "verdict": "accept",
+      "problem": "",
+      "reason": "Correct key, consistent with the lesson, fair wording.",
+      "suggestion": ""
+    },
+    {
+      "id": "machine-learning-basics:q3",
+      "verdict": "accept",
+      "problem": "",
+      "reason": "Correct key, consistent with the lesson, fair wording.",
+      "suggestion": ""
+    },
+    {
+      "id": "machine-learning-basics:q4",
+      "verdict": "accept",
+      "problem": "",
+      "reason": "Correct key, consistent with the lesson, fair wording.",
+      "suggestion": ""
+    },
+    {
+      "id": "machine-learning-basics:q5",
+      "verdict": "accept",
+      "problem": "",
+      "reason": "Correct key, consistent with the lesson, fair wording.",
+      "suggestion": ""
+    },
+    {
+      "id": "machine-learning-basics:q6",
+      "verdict": "accept",
+      "problem": "",
+      "reason": "Correct key, consistent with the lesson, fair wording.",
+      "suggestion": ""
+    },
+    {
+      "id": "machine-learning-basics:q7",
+      "verdict": "accept",
+      "problem": "",
+      "reason": "Correct key, consistent with the lesson, fair wording.",
+      "suggestion": ""
+    },
+    {
+      "id": "machine-learning-basics:q8",
+      "verdict": "accept",
+      "problem": "",
+      "reason": "Correct key, consistent with the lesson, fair wording.",
+      "suggestion": ""
+    },
+    {
+      "id": "machine-learning-basics:q9",
+      "verdict": "accept",
+      "problem": "",
+      "reason": "Correct key, consistent with the lesson, fair wording.",
+      "suggestion": ""
+    },
+    {
+      "id": "machine-learning-basics:q10",
+      "verdict": "accept",
+      "problem": "",
+      "reason": "Correct key, consistent with the lesson, fair wording.",
+      "suggestion": ""
+    },
+    {
+      "id": "machine-learning-basics:q11",
+      "verdict": "accept",
+      "problem": "",
+      "reason": "Correct key, consistent with the lesson, fair wording.",
+      "suggestion": ""
+    },
+    {
+      "id": "machine-learning-basics:q12",
+      "verdict": "accept",
+      "problem": "",
+      "reason": "Correct key, consistent with the lesson, fair wording.",
+      "suggestion": ""
+    },
+    {
+      "id": "machine-learning-basics:q13",
+      "verdict": "accept",
+      "problem": "",
+      "reason": "Correct key, consistent with the lesson, fair wording.",
+      "suggestion": ""
+    },
+    {
+      "id": "machine-learning-basics:q14",
+      "verdict": "accept",
+      "problem": "",
+      "reason": "Correct key, consistent with the lesson, fair wording.",
+      "suggestion": ""
+    },
+    {
+      "id": "machine-learning-basics:q15",
+      "verdict": "accept",
+      "problem": "",
+      "reason": "Correct key, consistent with the lesson, fair wording.",
+      "suggestion": ""
+    },
+    {
+      "id": "machine-learning-basics:q16",
+      "verdict": "fix",
+      "problem": "wrong_explanation",
+      "reason": "Key C is correct, but 'trained only to predict the next token' is too strong: chat LLMs are pre-trained on next-token prediction and then fine-tuned (for example RLHF). The lesson's simplification is fine, 'only' is not.",
+      "suggestion": "explanation: \"An LLM is pre-trained to predict the next token; it does not search a database of answers, which is why it can sound sure and still be wrong.\""
+    },
+    {
+      "id": "machine-learning-basics:q17",
+      "verdict": "accept",
+      "problem": "",
+      "reason": "Correct key, consistent with the lesson, fair wording.",
+      "suggestion": ""
+    },
+    {
+      "id": "machine-learning-basics:q18",
+      "verdict": "accept",
+      "problem": "",
+      "reason": "Correct key, consistent with the lesson, fair wording.",
+      "suggestion": ""
+    }
+  ]
+}

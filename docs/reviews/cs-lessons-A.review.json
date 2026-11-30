@@ -1,0 +1,512 @@
+{
+  "file": [
+    "C:/Side_project/lessons/cs/computer-architecture/how-a-computer-works.quiz.json",
+    "C:/Side_project/lessons/cs/algorithms/algorithms-and-data-structures-basics.quiz.json",
+    "C:/Side_project/lessons/cs/complexity/big-o-notation.quiz.json",
+    "C:/Side_project/lessons/cs/operating-systems/operating-systems-basics.quiz.json"
+  ],
+  "reviewed": 71,
+  "accepted": 70,
+  "fix": 1,
+  "rejected": 0,
+  "rejection_rate": 0.014,
+  "results": [
+    {
+      "id": "how-a-computer-works:q1",
+      "verdict": "accept",
+      "problem": "",
+      "reason": "Correct key, one right answer, plausible distractors, answerable from the lesson.",
+      "suggestion": ""
+    },
+    {
+      "id": "how-a-computer-works:q2",
+      "verdict": "accept",
+      "problem": "",
+      "reason": "Correct key, one right answer, plausible distractors, answerable from the lesson.",
+      "suggestion": ""
+    },
+    {
+      "id": "how-a-computer-works:q3",
+      "verdict": "accept",
+      "problem": "",
+      "reason": "Correct key, one right answer, plausible distractors, answerable from the lesson.",
+      "suggestion": ""
+    },
+    {
+      "id": "how-a-computer-works:q4",
+      "verdict": "accept",
+      "problem": "",
+      "reason": "Correct key, one right answer, plausible distractors, answerable from the lesson.",
+      "suggestion": ""
+    },
+    {
+      "id": "how-a-computer-works:q5",
+      "verdict": "accept",
+      "problem": "",
+      "reason": "Model answer correct and matches the lesson (RAM ~100 ns vs SSD ~0.1 ms / HDD ~10 ms).",
+      "suggestion": ""
+    },
+    {
+      "id": "how-a-computer-works:q6",
+      "verdict": "accept",
+      "problem": "",
+      "reason": "Correct key, one right answer, plausible distractors, answerable from the lesson.",
+      "suggestion": ""
+    },
+    {
+      "id": "how-a-computer-works:q7",
+      "verdict": "accept",
+      "problem": "",
+      "reason": "Correct key, one right answer, plausible distractors, answerable from the lesson.",
+      "suggestion": ""
+    },
+    {
+      "id": "how-a-computer-works:q8",
+      "verdict": "accept",
+      "problem": "",
+      "reason": "True for GHz CPUs, matches the lesson.",
+      "suggestion": ""
+    },
+    {
+      "id": "how-a-computer-works:q9",
+      "verdict": "accept",
+      "problem": "",
+      "reason": "Correct key, one right answer, plausible distractors, answerable from the lesson.",
+      "suggestion": ""
+    },
+    {
+      "id": "how-a-computer-works:q10",
+      "verdict": "accept",
+      "problem": "",
+      "reason": "Correct key, one right answer, plausible distractors, answerable from the lesson.",
+      "suggestion": ""
+    },
+    {
+      "id": "how-a-computer-works:q11",
+      "verdict": "accept",
+      "problem": "",
+      "reason": "Correct key, one right answer, plausible distractors, answerable from the lesson.",
+      "suggestion": ""
+    },
+    {
+      "id": "how-a-computer-works:q12",
+      "verdict": "accept",
+      "problem": "",
+      "reason": "Correct key, one right answer, plausible distractors, answerable from the lesson.",
+      "suggestion": ""
+    },
+    {
+      "id": "how-a-computer-works:q13",
+      "verdict": "accept",
+      "problem": "",
+      "reason": "Correct key, one right answer, plausible distractors, answerable from the lesson.",
+      "suggestion": ""
+    },
+    {
+      "id": "how-a-computer-works:q14",
+      "verdict": "accept",
+      "problem": "",
+      "reason": "Correct key, one right answer, plausible distractors, answerable from the lesson.",
+      "suggestion": ""
+    },
+    {
+      "id": "how-a-computer-works:q15",
+      "verdict": "accept",
+      "problem": "",
+      "reason": "Model answer correct and matches the lesson.",
+      "suggestion": ""
+    },
+    {
+      "id": "how-a-computer-works:q16",
+      "verdict": "accept",
+      "problem": "",
+      "reason": "Model answer correct and matches the lesson (memory hierarchy).",
+      "suggestion": ""
+    },
+    {
+      "id": "algorithms-and-data-structures-basics:q1",
+      "verdict": "accept",
+      "problem": "",
+      "reason": "Correct key, one right answer, plausible distractors, answerable from the lesson.",
+      "suggestion": ""
+    },
+    {
+      "id": "algorithms-and-data-structures-basics:q2",
+      "verdict": "accept",
+      "problem": "",
+      "reason": "Correct key, one right answer, plausible distractors, answerable from the lesson.",
+      "suggestion": ""
+    },
+    {
+      "id": "algorithms-and-data-structures-basics:q3",
+      "verdict": "accept",
+      "problem": "",
+      "reason": "Correct key, one right answer, plausible distractors, answerable from the lesson.",
+      "suggestion": ""
+    },
+    {
+      "id": "algorithms-and-data-structures-basics:q4",
+      "verdict": "accept",
+      "problem": "",
+      "reason": "Correct key, one right answer, plausible distractors, answerable from the lesson.",
+      "suggestion": ""
+    },
+    {
+      "id": "algorithms-and-data-structures-basics:q5",
+      "verdict": "accept",
+      "problem": "",
+      "reason": "Correct key, one right answer, plausible distractors, answerable from the lesson.",
+      "suggestion": ""
+    },
+    {
+      "id": "algorithms-and-data-structures-basics:q6",
+      "verdict": "accept",
+      "problem": "",
+      "reason": "Model answer correct (hash function -> index). Explanation repeats the answer word for word, which is fine.",
+      "suggestion": ""
+    },
+    {
+      "id": "algorithms-and-data-structures-basics:q7",
+      "verdict": "accept",
+      "problem": "",
+      "reason": "Correct key, one right answer, plausible distractors, answerable from the lesson.",
+      "suggestion": ""
+    },
+    {
+      "id": "algorithms-and-data-structures-basics:q8",
+      "verdict": "accept",
+      "problem": "",
+      "reason": "Correct key, one right answer, plausible distractors, answerable from the lesson.",
+      "suggestion": ""
+    },
+    {
+      "id": "algorithms-and-data-structures-basics:q9",
+      "verdict": "accept",
+      "problem": "",
+      "reason": "Correct key, one right answer, plausible distractors, answerable from the lesson.",
+      "suggestion": ""
+    },
+    {
+      "id": "algorithms-and-data-structures-basics:q10",
+      "verdict": "accept",
+      "problem": "",
+      "reason": "Model answer correct and matches the lesson.",
+      "suggestion": ""
+    },
+    {
+      "id": "algorithms-and-data-structures-basics:q11",
+      "verdict": "accept",
+      "problem": "",
+      "reason": "Correct key, one right answer, plausible distractors, answerable from the lesson.",
+      "suggestion": ""
+    },
+    {
+      "id": "algorithms-and-data-structures-basics:q12",
+      "verdict": "accept",
+      "problem": "",
+      "reason": "Correct key, one right answer, plausible distractors, answerable from the lesson.",
+      "suggestion": ""
+    },
+    {
+      "id": "algorithms-and-data-structures-basics:q13",
+      "verdict": "accept",
+      "problem": "",
+      "reason": "Correct key, one right answer, plausible distractors, answerable from the lesson.",
+      "suggestion": ""
+    },
+    {
+      "id": "algorithms-and-data-structures-basics:q14",
+      "verdict": "fix",
+      "problem": "ambiguous",
+      "reason": "The explanation itself says the program crashes, i.e. it does stop. A careful student could answer 'true' (it stops by crashing with a stack overflow). The intended idea is that it never finishes normally.",
+      "suggestion": "Reword: \"Is it true that a recursive function with no base case will eventually finish and return a result on its own?\" (answer false)"
+    },
+    {
+      "id": "algorithms-and-data-structures-basics:q15",
+      "verdict": "accept",
+      "problem": "",
+      "reason": "Model answer correct and matches the lesson.",
+      "suggestion": ""
+    },
+    {
+      "id": "big-o-notation:q1",
+      "verdict": "accept",
+      "problem": "",
+      "reason": "Correct key, one right answer, plausible distractors, answerable from the lesson.",
+      "suggestion": ""
+    },
+    {
+      "id": "big-o-notation:q2",
+      "verdict": "accept",
+      "problem": "",
+      "reason": "Correct key, one right answer, plausible distractors, answerable from the lesson.",
+      "suggestion": ""
+    },
+    {
+      "id": "big-o-notation:q3",
+      "verdict": "accept",
+      "problem": "",
+      "reason": "Model answer correct and matches the lesson.",
+      "suggestion": ""
+    },
+    {
+      "id": "big-o-notation:q4",
+      "verdict": "accept",
+      "problem": "",
+      "reason": "Correct key, one right answer, plausible distractors, answerable from the lesson.",
+      "suggestion": ""
+    },
+    {
+      "id": "big-o-notation:q5",
+      "verdict": "accept",
+      "problem": "",
+      "reason": "Correct key, one right answer, plausible distractors, answerable from the lesson.",
+      "suggestion": ""
+    },
+    {
+      "id": "big-o-notation:q6",
+      "verdict": "accept",
+      "problem": "",
+      "reason": "Correct key, one right answer, plausible distractors, answerable from the lesson.",
+      "suggestion": ""
+    },
+    {
+      "id": "big-o-notation:q7",
+      "verdict": "accept",
+      "problem": "",
+      "reason": "Correct; the n log n lower bound for comparison sorts in the explanation is true (beyond the lesson, but accurate).",
+      "suggestion": ""
+    },
+    {
+      "id": "big-o-notation:q8",
+      "verdict": "accept",
+      "problem": "",
+      "reason": "Correct key, one right answer, plausible distractors, answerable from the lesson.",
+      "suggestion": ""
+    },
+    {
+      "id": "big-o-notation:q9",
+      "verdict": "accept",
+      "problem": "",
+      "reason": "Model answer correct: 2^50 is about 1.1 x 10^15.",
+      "suggestion": ""
+    },
+    {
+      "id": "big-o-notation:q10",
+      "verdict": "accept",
+      "problem": "",
+      "reason": "Correct key, one right answer, plausible distractors, answerable from the lesson.",
+      "suggestion": ""
+    },
+    {
+      "id": "big-o-notation:q11",
+      "verdict": "accept",
+      "problem": "",
+      "reason": "Correct key, one right answer, plausible distractors, answerable from the lesson.",
+      "suggestion": ""
+    },
+    {
+      "id": "big-o-notation:q12",
+      "verdict": "accept",
+      "problem": "",
+      "reason": "Model answer correct; the numbers in the explanation (3,000,000 vs 5,000) are right.",
+      "suggestion": ""
+    },
+    {
+      "id": "big-o-notation:q13",
+      "verdict": "accept",
+      "problem": "",
+      "reason": "Correct key, one right answer, plausible distractors, answerable from the lesson.",
+      "suggestion": ""
+    },
+    {
+      "id": "big-o-notation:q14",
+      "verdict": "accept",
+      "problem": "",
+      "reason": "Correct key, one right answer, plausible distractors, answerable from the lesson.",
+      "suggestion": ""
+    },
+    {
+      "id": "big-o-notation:q15",
+      "verdict": "accept",
+      "problem": "",
+      "reason": "Model answer correct and matches the lesson's definition.",
+      "suggestion": ""
+    },
+    {
+      "id": "big-o-notation:q16",
+      "verdict": "accept",
+      "problem": "",
+      "reason": "Correct key, one right answer, plausible distractors, answerable from the lesson.",
+      "suggestion": ""
+    },
+    {
+      "id": "big-o-notation:q17",
+      "verdict": "accept",
+      "problem": "",
+      "reason": "Correct key, one right answer, plausible distractors, answerable from the lesson.",
+      "suggestion": ""
+    },
+    {
+      "id": "big-o-notation:q18",
+      "verdict": "accept",
+      "problem": "",
+      "reason": "Correct key, one right answer, plausible distractors, answerable from the lesson.",
+      "suggestion": ""
+    },
+    {
+      "id": "big-o-notation:q19",
+      "verdict": "accept",
+      "problem": "",
+      "reason": "Correct key, one right answer, plausible distractors, answerable from the lesson.",
+      "suggestion": ""
+    },
+    {
+      "id": "big-o-notation:q20",
+      "verdict": "accept",
+      "problem": "",
+      "reason": "Correct key, one right answer, plausible distractors, answerable from the lesson.",
+      "suggestion": ""
+    },
+    {
+      "id": "operating-systems-basics:q1",
+      "verdict": "accept",
+      "problem": "",
+      "reason": "Correct key, one right answer, plausible distractors, answerable from the lesson.",
+      "suggestion": ""
+    },
+    {
+      "id": "operating-systems-basics:q2",
+      "verdict": "accept",
+      "problem": "",
+      "reason": "Correct key, one right answer, plausible distractors, answerable from the lesson.",
+      "suggestion": ""
+    },
+    {
+      "id": "operating-systems-basics:q3",
+      "verdict": "accept",
+      "problem": "",
+      "reason": "Correct key, one right answer, plausible distractors, answerable from the lesson.",
+      "suggestion": ""
+    },
+    {
+      "id": "operating-systems-basics:q4",
+      "verdict": "accept",
+      "problem": "",
+      "reason": "Correct key, one right answer, plausible distractors, answerable from the lesson.",
+      "suggestion": ""
+    },
+    {
+      "id": "operating-systems-basics:q5",
+      "verdict": "accept",
+      "problem": "",
+      "reason": "Correct key, one right answer, plausible distractors, answerable from the lesson.",
+      "suggestion": ""
+    },
+    {
+      "id": "operating-systems-basics:q6",
+      "verdict": "accept",
+      "problem": "",
+      "reason": "Model answer correct and matches the lesson.",
+      "suggestion": ""
+    },
+    {
+      "id": "operating-systems-basics:q7",
+      "verdict": "accept",
+      "problem": "",
+      "reason": "Correct key, one right answer, plausible distractors, answerable from the lesson.",
+      "suggestion": ""
+    },
+    {
+      "id": "operating-systems-basics:q8",
+      "verdict": "accept",
+      "problem": "",
+      "reason": "Correct key, one right answer, plausible distractors, answerable from the lesson.",
+      "suggestion": ""
+    },
+    {
+      "id": "operating-systems-basics:q9",
+      "verdict": "accept",
+      "problem": "",
+      "reason": "Correct key, one right answer, plausible distractors, answerable from the lesson.",
+      "suggestion": ""
+    },
+    {
+      "id": "operating-systems-basics:q10",
+      "verdict": "accept",
+      "problem": "",
+      "reason": "Correct key, one right answer, plausible distractors, answerable from the lesson.",
+      "suggestion": ""
+    },
+    {
+      "id": "operating-systems-basics:q11",
+      "verdict": "accept",
+      "problem": "",
+      "reason": "Correct key, one right answer, plausible distractors, answerable from the lesson.",
+      "suggestion": ""
+    },
+    {
+      "id": "operating-systems-basics:q12",
+      "verdict": "accept",
+      "problem": "",
+      "reason": "Model answer correct and matches the lesson.",
+      "suggestion": ""
+    },
+    {
+      "id": "operating-systems-basics:q13",
+      "verdict": "accept",
+      "problem": "",
+      "reason": "Correct key, one right answer, plausible distractors, answerable from the lesson.",
+      "suggestion": ""
+    },
+    {
+      "id": "operating-systems-basics:q14",
+      "verdict": "accept",
+      "problem": "",
+      "reason": "Correct key, one right answer, plausible distractors, answerable from the lesson.",
+      "suggestion": ""
+    },
+    {
+      "id": "operating-systems-basics:q15",
+      "verdict": "accept",
+      "problem": "",
+      "reason": "Correct key, one right answer, plausible distractors, answerable from the lesson.",
+      "suggestion": ""
+    },
+    {
+      "id": "operating-systems-basics:q16",
+      "verdict": "accept",
+      "problem": "",
+      "reason": "Correct; 'normally' covers the shared-memory exception.",
+      "suggestion": ""
+    },
+    {
+      "id": "operating-systems-basics:q17",
+      "verdict": "accept",
+      "problem": "",
+      "reason": "Correct key, one right answer, plausible distractors, answerable from the lesson.",
+      "suggestion": ""
+    },
+    {
+      "id": "operating-systems-basics:q18",
+      "verdict": "accept",
+      "problem": "",
+      "reason": "Model answer correct; access checks appear in the lesson's system-call diagram.",
+      "suggestion": ""
+    },
+    {
+      "id": "operating-systems-basics:q19",
+      "verdict": "accept",
+      "problem": "",
+      "reason": "Correct key, one right answer, plausible distractors, answerable from the lesson.",
+      "suggestion": ""
+    },
+    {
+      "id": "operating-systems-basics:q20",
+      "verdict": "accept",
+      "problem": "",
+      "reason": "Model answer correct and matches the lesson.",
+      "suggestion": ""
+    }
+  ]
+}

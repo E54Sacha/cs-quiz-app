@@ -1,0 +1,1358 @@
+{
+  "version": 1,
+  "quizzes": [
+    {
+      "subject": "general-knowledge",
+      "topic": "Space",
+      "title": "Sun",
+      "source": "https://simple.wikipedia.org/wiki/Sun",
+      "questions": [
+        {
+          "id": "q1",
+          "type": "multiple_choice",
+          "question": "About how long does light from the Sun take to reach Earth?",
+          "options": [
+            "8 seconds",
+            "8 minutes",
+            "8 hours",
+            "8 days"
+          ],
+          "answer": 1,
+          "explanation": "Sunlight crosses the 150 million km to Earth in about 8 minutes. 8 seconds is far too fast for such a huge distance, even for light."
+        }
+      ]
+    },
+    {
+      "subject": "general-knowledge",
+      "topic": "Space",
+      "title": "Black hole",
+      "source": "https://simple.wikipedia.org/wiki/Black_hole",
+      "questions": [
+        {
+          "id": "q1",
+          "type": "fill_blank",
+          "question": "The outer edge of a black hole, past which nothing can get back out, is called the event _____.",
+          "answer": "horizon",
+          "accept": [
+            "horizon",
+            "horizons"
+          ],
+          "explanation": "The event horizon is the outermost part of a black hole. Once something crosses it, it cannot escape."
+        }
+      ]
+    },
+    {
+      "subject": "general-knowledge",
+      "topic": "Space",
+      "title": "Jupiter",
+      "source": "https://simple.wikipedia.org/wiki/Jupiter",
+      "questions": [
+        {
+          "id": "q1",
+          "type": "multiple_choice",
+          "question": "Who first saw Jupiter's four largest moons through a small telescope in 1610?",
+          "options": [
+            "Isaac Newton",
+            "Galileo Galilei",
+            "Johannes Kepler",
+            "Nicolaus Copernicus"
+          ],
+          "answer": 1,
+          "explanation": "Galileo Galilei saw Jupiter's four largest moons in 1610 (they're now called the Galilean moons). Jupiter itself has been known since ancient times, as it's visible without a telescope."
+        }
+      ]
+    },
+    {
+      "subject": "general-knowledge",
+      "topic": "Space",
+      "title": "Meteor",
+      "source": "https://simple.wikipedia.org/wiki/Meteor",
+      "questions": [
+        {
+          "id": "q1",
+          "type": "true_false",
+          "question": "If a space rock survives its fall through the air and lands on the ground, it is called a meteorite.",
+          "answer": true,
+          "explanation": "Most space rocks burn up as glowing meteors, but the few that reach the ground are called meteorites."
+        }
+      ]
+    },
+    {
+      "subject": "general-knowledge",
+      "topic": "Space",
+      "title": "Saturn",
+      "source": "https://simple.wikipedia.org/wiki/Saturn",
+      "questions": [
+        {
+          "id": "q1",
+          "type": "true_false",
+          "question": "A day on Saturn lasts longer than a day on Earth.",
+          "answer": false,
+          "explanation": "Saturn spins very fast, so its day lasts only about 10.7 hours, much shorter than Earth's 24 hours."
+        }
+      ]
+    },
+    {
+      "subject": "general-knowledge",
+      "topic": "Animals",
+      "title": "Jellyfish",
+      "source": "https://simple.wikipedia.org/wiki/Jellyfish",
+      "questions": [
+        {
+          "id": "q1",
+          "type": "fill_blank",
+          "question": "A jellyfish's body is made of about 97% _____.",
+          "answer": "water",
+          "accept": [
+            "water",
+            "salt water",
+            "seawater"
+          ],
+          "explanation": "Jellyfish are almost entirely water, which is why their bodies are so soft."
+        }
+      ]
+    },
+    {
+      "subject": "general-knowledge",
+      "topic": "Animals",
+      "title": "Blue whale",
+      "source": "https://simple.wikipedia.org/wiki/Blue_whale",
+      "questions": [
+        {
+          "id": "q1",
+          "type": "multiple_choice",
+          "question": "What does the blue whale mostly eat?",
+          "options": [
+            "Squid",
+            "Seals",
+            "Krill",
+            "Sardines"
+          ],
+          "answer": 2,
+          "explanation": "Blue whales eat huge amounts of krill, tiny shrimp-like animals that swim in swarms. Squid are eaten by some other whales, but not mainly by blue whales."
+        }
+      ]
+    },
+    {
+      "subject": "general-knowledge",
+      "topic": "Animals",
+      "title": "Tyrannosaurus",
+      "source": "https://simple.wikipedia.org/wiki/Tyrannosaurus",
+      "questions": [
+        {
+          "id": "q1",
+          "type": "true_false",
+          "question": "Tyrannosaurus had a stronger bite than a crocodile.",
+          "answer": true,
+          "explanation": "Its bite was about three times stronger than a crocodile's, strong enough to snap the bones of smaller dinosaurs."
+        }
+      ]
+    },
+    {
+      "subject": "general-knowledge",
+      "topic": "Animals",
+      "title": "Platypus",
+      "source": "https://simple.wikipedia.org/wiki/Platypus",
+      "questions": [
+        {
+          "id": "q1",
+          "type": "true_false",
+          "question": "The platypus digests its food in a stomach full of strong acid, like most animals.",
+          "answer": false,
+          "explanation": "The platypus has no stomach at all: its food goes straight from the esophagus to the intestines."
+        }
+      ]
+    },
+    {
+      "subject": "general-knowledge",
+      "topic": "Animals",
+      "title": "Bat",
+      "source": "https://simple.wikipedia.org/wiki/Bat",
+      "questions": [
+        {
+          "id": "q1",
+          "type": "multiple_choice",
+          "question": "What do most bats eat?",
+          "options": [
+            "Fruit",
+            "Insects",
+            "Blood",
+            "Fish"
+          ],
+          "answer": 1,
+          "explanation": "About 70% of bats eat insects. Fruit bats make up most of the rest, and only a few species drink blood."
+        }
+      ]
+    },
+    {
+      "subject": "general-knowledge",
+      "topic": "Ocean life",
+      "title": "Clownfish",
+      "source": "https://simple.wikipedia.org/wiki/Clownfish",
+      "questions": [
+        {
+          "id": "q1",
+          "type": "multiple_choice",
+          "question": "Which animal does the clownfish often live inside, with both of them helping each other?",
+          "options": [
+            "Sea urchin",
+            "Sea anemone",
+            "Sea star",
+            "Sea cucumber"
+          ],
+          "answer": 1,
+          "explanation": "Clownfish live among sea anemones; a coat of mucus protects them from its stinging tentacles. Sea urchins are spiny too, but clownfish are not known for living in them."
+        }
+      ]
+    },
+    {
+      "subject": "general-knowledge",
+      "topic": "Ocean life",
+      "title": "Killer whale",
+      "source": "https://simple.wikipedia.org/wiki/Killer_whale",
+      "questions": [
+        {
+          "id": "q1",
+          "type": "true_false",
+          "question": "Despite its name, the killer whale (orca) is actually the largest kind of dolphin.",
+          "answer": true,
+          "explanation": "The orca is a toothed whale and the largest member of the dolphin family."
+        }
+      ]
+    },
+    {
+      "subject": "general-knowledge",
+      "topic": "Ocean life",
+      "title": "Sea turtle",
+      "source": "https://simple.wikipedia.org/wiki/Sea_turtle",
+      "questions": [
+        {
+          "id": "q1",
+          "type": "multiple_choice",
+          "question": "Which is the largest kind of sea turtle?",
+          "options": [
+            "Loggerhead",
+            "Green",
+            "Leatherback",
+            "Flatback"
+          ],
+          "answer": 2,
+          "explanation": "The leatherback can reach about 2 m long and weigh up to 900 kg. Most other sea turtles, like the loggerhead, are only 0.5 to 1 m long."
+        }
+      ]
+    },
+    {
+      "subject": "general-knowledge",
+      "topic": "Ocean life",
+      "title": "Sea otter",
+      "source": "https://simple.wikipedia.org/wiki/Sea_otter",
+      "questions": [
+        {
+          "id": "q1",
+          "type": "fill_blank",
+          "question": "Sea otters carry a favourite _____ to smash open shells, which makes them one of the few tool-using animals.",
+          "answer": "rock",
+          "accept": [
+            "rock",
+            "stone",
+            "a rock",
+            "a stone"
+          ],
+          "explanation": "Sea otters keep a rock in their paws or in a pouch under their arm and use it to crack open clams and other shellfish."
+        }
+      ]
+    },
+    {
+      "subject": "general-knowledge",
+      "topic": "Ocean life",
+      "title": "Manta ray",
+      "source": "https://simple.wikipedia.org/wiki/Manta_ray",
+      "questions": [
+        {
+          "id": "q1",
+          "type": "true_false",
+          "question": "Compared with sharks and other rays, the manta ray has a very small brain for its body size.",
+          "answer": false,
+          "explanation": "The opposite is true: manta rays have the largest brain-to-body ratio of all the sharks, rays and skates."
+        }
+      ]
+    },
+    {
+      "subject": "general-knowledge",
+      "topic": "Human body",
+      "title": "Skin",
+      "source": "https://simple.wikipedia.org/wiki/Skin",
+      "questions": [
+        {
+          "id": "q1",
+          "type": "true_false",
+          "question": "The skin is the largest organ in the human body.",
+          "answer": true,
+          "explanation": "Skin covers the whole body, making it our largest organ. It keeps germs out and helps control body temperature."
+        }
+      ]
+    },
+    {
+      "subject": "general-knowledge",
+      "topic": "Human body",
+      "title": "DNA",
+      "source": "https://simple.wikipedia.org/wiki/DNA",
+      "questions": [
+        {
+          "id": "q1",
+          "type": "fill_blank",
+          "question": "You share traits like eye and hair colour with your family because you inherit your DNA from your _____.",
+          "answer": "parents",
+          "accept": [
+            "parents",
+            "mother and father",
+            "mom and dad",
+            "mum and dad"
+          ],
+          "explanation": "A person's DNA is a mix of DNA from each of their two parents, which is why children look like them."
+        }
+      ]
+    },
+    {
+      "subject": "general-knowledge",
+      "topic": "Human body",
+      "title": "Heart",
+      "source": "https://simple.wikipedia.org/wiki/Heart",
+      "questions": [
+        {
+          "id": "q1",
+          "type": "multiple_choice",
+          "question": "How many chambers does the human heart have?",
+          "options": [
+            "Two",
+            "Three",
+            "Four",
+            "Six"
+          ],
+          "answer": 2,
+          "explanation": "The heart has two upper chambers (atria) and two lower chambers (ventricles). Two is tempting because people talk about the \"left heart\" and \"right heart\", but each side has two chambers."
+        }
+      ]
+    },
+    {
+      "subject": "general-knowledge",
+      "topic": "Human body",
+      "title": "Eye",
+      "source": "https://simple.wikipedia.org/wiki/Eye",
+      "questions": [
+        {
+          "id": "q1",
+          "type": "multiple_choice",
+          "question": "Which nerve carries signals from the eye to the brain?",
+          "options": [
+            "Optic nerve",
+            "Auditory nerve",
+            "Sciatic nerve",
+            "Vagus nerve"
+          ],
+          "answer": 0,
+          "explanation": "Rods and cones in the eye send their signals to the brain through the optic nerve. The auditory nerve does the same job for hearing, not sight."
+        }
+      ]
+    },
+    {
+      "subject": "general-knowledge",
+      "topic": "Human body",
+      "title": "Brain",
+      "source": "https://simple.wikipedia.org/wiki/Brain",
+      "questions": [
+        {
+          "id": "q1",
+          "type": "true_false",
+          "question": "Plants have a simple brain that lets them react to changes around them.",
+          "answer": false,
+          "explanation": "Plants and fungi have no brain, even though they can still react to changes in their environment."
+        }
+      ]
+    },
+    {
+      "subject": "general-knowledge",
+      "topic": "Earth and weather",
+      "title": "Tornado",
+      "source": "https://simple.wikipedia.org/wiki/Tornado",
+      "questions": [
+        {
+          "id": "q1",
+          "type": "multiple_choice",
+          "question": "The word \"tornado\" comes from a word meaning \"thunderstorm\" in which language?",
+          "options": [
+            "Latin",
+            "Spanish",
+            "Greek",
+            "French"
+          ],
+          "answer": 1,
+          "explanation": "It comes from the Spanish \"tronada\" (thunderstorm), from \"tronar\", to thunder. It does not come from Latin, Greek or French."
+        }
+      ]
+    },
+    {
+      "subject": "general-knowledge",
+      "topic": "Earth and weather",
+      "title": "Cloud",
+      "source": "https://simple.wikipedia.org/wiki/Cloud",
+      "questions": [
+        {
+          "id": "q1",
+          "type": "true_false",
+          "question": "Warm air can hold more water vapour than cool air.",
+          "answer": true,
+          "explanation": "That is why clouds form when warm, moist air cools down: it can no longer hold all its water vapour, so the extra condenses into droplets."
+        }
+      ]
+    },
+    {
+      "subject": "general-knowledge",
+      "topic": "Earth and weather",
+      "title": "Volcano",
+      "source": "https://simple.wikipedia.org/wiki/Volcano",
+      "questions": [
+        {
+          "id": "q1",
+          "type": "true_false",
+          "question": "Volcanoes are only found on Earth.",
+          "answer": false,
+          "explanation": "Volcanoes are also found on planets other than Earth, not just on our own world."
+        }
+      ]
+    },
+    {
+      "subject": "general-knowledge",
+      "topic": "Earth and weather",
+      "title": "Snow",
+      "source": "https://simple.wikipedia.org/wiki/Snow",
+      "questions": [
+        {
+          "id": "q1",
+          "type": "fill_blank",
+          "question": "When snow turns straight into water vapour without melting into water first, the process is called _____.",
+          "answer": "sublimation",
+          "accept": [
+            "sublimation",
+            "sublimating"
+          ],
+          "explanation": "Sublimation is ice going directly to gas. The reverse, water vapour turning straight into snow, is called deposition."
+        }
+      ]
+    },
+    {
+      "subject": "general-knowledge",
+      "topic": "Earth and weather",
+      "title": "Lightning",
+      "source": "https://simple.wikipedia.org/wiki/Lightning",
+      "questions": [
+        {
+          "id": "q1",
+          "type": "multiple_choice",
+          "question": "What causes the sound of thunder?",
+          "options": [
+            "Clouds bumping into each other",
+            "Air heated by lightning expanding very fast",
+            "Heavy rain hitting the ground",
+            "Strong winds blowing between clouds"
+          ],
+          "answer": 1,
+          "explanation": "Lightning heats the air so suddenly that it expands very quickly, making the boom we hear. Clouds bumping together is a common myth."
+        }
+      ]
+    },
+    {
+      "subject": "general-knowledge",
+      "topic": "Science around you",
+      "title": "Water",
+      "source": "https://simple.wikipedia.org/wiki/Water",
+      "questions": [
+        {
+          "id": "q1",
+          "type": "multiple_choice",
+          "question": "Roughly how much of Earth's surface is covered by water?",
+          "options": [
+            "30%",
+            "50%",
+            "71%",
+            "97%"
+          ],
+          "answer": 2,
+          "explanation": "About 71% of Earth's surface is water. 97% is a trap: that is the share of Earth's water found in the salty oceans, not the share of the surface."
+        }
+      ]
+    },
+    {
+      "subject": "general-knowledge",
+      "topic": "Science around you",
+      "title": "Electricity",
+      "source": "https://simple.wikipedia.org/wiki/Electricity",
+      "questions": [
+        {
+          "id": "q1",
+          "type": "true_false",
+          "question": "Plastics let electricity flow through them easily, just like copper wires.",
+          "answer": false,
+          "explanation": "Plastics are poor conductors, called insulators: they block the flow of electricity. Metals like copper are good conductors."
+        }
+      ]
+    },
+    {
+      "subject": "general-knowledge",
+      "topic": "Science around you",
+      "title": "Friction",
+      "source": "https://simple.wikipedia.org/wiki/Friction",
+      "questions": [
+        {
+          "id": "q1",
+          "type": "fill_blank",
+          "question": "Friction is caused by tiny bumps on touching surfaces. These bumps are called _____.",
+          "answer": "asperities",
+          "accept": [
+            "asperity"
+          ],
+          "explanation": "The bumps are called asperities. They catch on each other and resist motion, and even very smooth materials have them."
+        }
+      ]
+    },
+    {
+      "subject": "general-knowledge",
+      "topic": "Science around you",
+      "title": "Atom",
+      "source": "https://simple.wikipedia.org/wiki/Atom",
+      "questions": [
+        {
+          "id": "q1",
+          "type": "multiple_choice",
+          "question": "Which particles are found in the nucleus, the middle of an atom?",
+          "options": [
+            "Protons and electrons",
+            "Protons and neutrons",
+            "Electrons and neutrons",
+            "Only electrons"
+          ],
+          "answer": 1,
+          "explanation": "The heavy protons and neutrons sit in the nucleus. Electrons are not there: they are light and move quickly around it."
+        }
+      ]
+    },
+    {
+      "subject": "general-knowledge",
+      "topic": "Science around you",
+      "title": "Light",
+      "source": "https://simple.wikipedia.org/wiki/Light",
+      "questions": [
+        {
+          "id": "q1",
+          "type": "true_false",
+          "question": "When light hits an object it cannot pass through, a shadow is formed.",
+          "answer": true,
+          "explanation": "Objects that block light are called opaque, and they make shadows. Transparent objects let light pass through with almost no shadow."
+        }
+      ]
+    },
+    {
+      "subject": "general-knowledge",
+      "topic": "Scientists",
+      "title": "Rosalind Franklin",
+      "source": "https://simple.wikipedia.org/wiki/Rosalind_Franklin",
+      "questions": [
+        {
+          "id": "q1",
+          "type": "true_false",
+          "question": "Rosalind Franklin was one of the first people to study DNA using X-ray crystallography.",
+          "answer": true,
+          "explanation": "Franklin was one of the first to use X-ray crystallography on DNA, and her work helped reveal its structure."
+        }
+      ]
+    },
+    {
+      "subject": "general-knowledge",
+      "topic": "Scientists",
+      "title": "Albert Einstein",
+      "source": "https://simple.wikipedia.org/wiki/Albert_Einstein",
+      "questions": [
+        {
+          "id": "q1",
+          "type": "multiple_choice",
+          "question": "In Einstein's famous equation E=mc2, what does the letter c stand for?",
+          "options": [
+            "The charge of an electron",
+            "The speed of sound",
+            "The speed of light",
+            "The pull of gravity"
+          ],
+          "answer": 2,
+          "explanation": "In E=mc2, c is the speed of light: energy equals mass times the speed of light squared. It is not the speed of sound, which is far slower."
+        }
+      ]
+    },
+    {
+      "subject": "general-knowledge",
+      "topic": "Scientists",
+      "title": "Isaac Newton",
+      "source": "https://simple.wikipedia.org/wiki/Isaac_Newton",
+      "questions": [
+        {
+          "id": "q1",
+          "type": "fill_blank",
+          "question": "Newton shares the credit for developing calculus with Gottfried _____.",
+          "answer": "Leibniz",
+          "accept": [
+            "Leibnitz",
+            "Gottfried Leibniz"
+          ],
+          "explanation": "Newton and Gottfried Leibniz both get credit for developing calculus."
+        }
+      ]
+    },
+    {
+      "subject": "general-knowledge",
+      "topic": "Scientists",
+      "title": "Nikola Tesla",
+      "source": "https://simple.wikipedia.org/wiki/Nikola_Tesla",
+      "questions": [
+        {
+          "id": "q1",
+          "type": "multiple_choice",
+          "question": "Nikola Tesla is best known for his work on which kind of electricity supply?",
+          "options": [
+            "Direct current (DC)",
+            "Alternating current (AC)",
+            "Static electricity",
+            "Solar power"
+          ],
+          "answer": 1,
+          "explanation": "Tesla helped design the modern alternating current (AC) supply system, and invented a motor that ran well on AC. DC is the tempting wrong choice, but his famous work was on AC."
+        }
+      ]
+    },
+    {
+      "subject": "general-knowledge",
+      "topic": "Scientists",
+      "title": "Stephen Hawking",
+      "source": "https://simple.wikipedia.org/wiki/Stephen_Hawking",
+      "questions": [
+        {
+          "id": "q1",
+          "type": "true_false",
+          "question": "Stephen Hawking lost his ability to move and speak because of an accident.",
+          "answer": false,
+          "explanation": "It was not an accident: Hawking had motor neurone disease, which slowly left him almost completely paralysed. He used a computer to speak for him."
+        }
+      ]
+    },
+    {
+      "subject": "general-knowledge",
+      "topic": "Inventions",
+      "title": "Printing press",
+      "source": "https://simple.wikipedia.org/wiki/Printing_press",
+      "questions": [
+        {
+          "id": "q1",
+          "type": "fill_blank",
+          "question": "Gutenberg arranged separate metal letters in a frame so they could build almost any page. This process was called _____.",
+          "answer": "typesetting",
+          "accept": [
+            "type setting",
+            "type-setting"
+          ],
+          "explanation": "Putting the separate letters in place to form a page was called typesetting. Pressing paper onto the inked letters was a separate step, called letterpress."
+        }
+      ]
+    },
+    {
+      "subject": "general-knowledge",
+      "topic": "Inventions",
+      "title": "Camera",
+      "source": "https://simple.wikipedia.org/wiki/Camera",
+      "questions": [
+        {
+          "id": "q1",
+          "type": "multiple_choice",
+          "question": "Which part of a camera blocks light until the moment a photo is taken?",
+          "options": [
+            "The aperture",
+            "The lens",
+            "The shutter",
+            "The sensor"
+          ],
+          "answer": 2,
+          "explanation": "The shutter stays closed until you take a photo, then moves out of the way. The aperture is the hole the light comes through, not the part that blocks it."
+        }
+      ]
+    },
+    {
+      "subject": "general-knowledge",
+      "topic": "Inventions",
+      "title": "Vaccine",
+      "source": "https://simple.wikipedia.org/wiki/Vaccine",
+      "questions": [
+        {
+          "id": "q1",
+          "type": "true_false",
+          "question": "The word \"vaccine\" comes from a Latin word meaning \"cow\".",
+          "answer": true,
+          "explanation": "It comes from the Latin vacca, meaning cow, because Edward Jenner used cowpox in 1796 to protect people against smallpox."
+        }
+      ]
+    },
+    {
+      "subject": "general-knowledge",
+      "topic": "Inventions",
+      "title": "Refrigerator",
+      "source": "https://simple.wikipedia.org/wiki/Refrigerator",
+      "questions": [
+        {
+          "id": "q1",
+          "type": "true_false",
+          "question": "A fridge's heat pump moves heat from the air outside into the fridge.",
+          "answer": false,
+          "explanation": "It is the other way round: the heat pump takes heat away from the air inside the fridge and moves it to the air outside."
+        }
+      ]
+    },
+    {
+      "subject": "general-knowledge",
+      "topic": "Inventions",
+      "title": "Internet",
+      "source": "https://simple.wikipedia.org/wiki/Internet",
+      "questions": [
+        {
+          "id": "q1",
+          "type": "multiple_choice",
+          "question": "Where was the World Wide Web created in 1990?",
+          "options": [
+            "DARPA, in the United States",
+            "CERN, in Switzerland",
+            "NASA, in the United States",
+            "Oxford University, in the UK"
+          ],
+          "answer": 1,
+          "explanation": "Tim Berners-Lee created the Web at CERN in Switzerland. DARPA is tempting because it developed the Internet itself (ARPANET), not the Web."
+        }
+      ]
+    },
+    {
+      "subject": "general-knowledge",
+      "topic": "Technology",
+      "title": "Smartphone",
+      "source": "https://simple.wikipedia.org/wiki/Smartphone",
+      "questions": [
+        {
+          "id": "q1",
+          "type": "true_false",
+          "question": "Most smartphones can also work as GPS receivers and digital cameras.",
+          "answer": true,
+          "explanation": "Because phone parts have become so small, most smartphones include both a GPS receiver and a digital camera."
+        }
+      ]
+    },
+    {
+      "subject": "general-knowledge",
+      "topic": "Technology",
+      "title": "Computer",
+      "source": "https://simple.wikipedia.org/wiki/Computer",
+      "questions": [
+        {
+          "id": "q1",
+          "type": "fill_blank",
+          "question": "Most computers are digital: they store information as binary digits, also called _____.",
+          "answer": "bits",
+          "accept": [
+            "bit"
+          ],
+          "explanation": "Binary digits are called bits. Digital computers represent all their information with them."
+        }
+      ]
+    },
+    {
+      "subject": "general-knowledge",
+      "topic": "Technology",
+      "title": "Global Positioning System",
+      "source": "https://simple.wikipedia.org/wiki/Global_Positioning_System",
+      "questions": [
+        {
+          "id": "q1",
+          "type": "multiple_choice",
+          "question": "What does the GPS system use to help people find their way?",
+          "options": [
+            "Radar stations",
+            "Satellites",
+            "Undersea cables",
+            "Weather balloons"
+          ],
+          "answer": 1,
+          "explanation": "GPS is a system of satellites. A GPS receiver uses them to work out where it is, how fast it moves and in which direction."
+        }
+      ]
+    },
+    {
+      "subject": "general-knowledge",
+      "topic": "Technology",
+      "title": "Battery",
+      "source": "https://simple.wikipedia.org/wiki/Battery",
+      "questions": [
+        {
+          "id": "q1",
+          "type": "multiple_choice",
+          "question": "What kind of electricity does a battery produce?",
+          "options": [
+            "Alternating current (AC)",
+            "Static electricity",
+            "Direct current (DC)",
+            "Three-phase current"
+          ],
+          "answer": 2,
+          "explanation": "A battery makes direct current (DC), which flows in one direction only. It does not make alternating current, which switches back and forth."
+        }
+      ]
+    },
+    {
+      "subject": "general-knowledge",
+      "topic": "Technology",
+      "title": "Laser",
+      "source": "https://simple.wikipedia.org/wiki/Laser",
+      "questions": [
+        {
+          "id": "q1",
+          "type": "true_false",
+          "question": "A laser beam spreads out much more than the light from a flashlight.",
+          "answer": false,
+          "explanation": "A laser's light travels in one direction as a narrow beam, so it spreads out much less than a flashlight's light."
+        }
+      ]
+    },
+    {
+      "subject": "general-knowledge",
+      "topic": "Food",
+      "title": "Rice",
+      "source": "https://simple.wikipedia.org/wiki/Rice",
+      "questions": [
+        {
+          "id": "q1",
+          "type": "multiple_choice",
+          "question": "Rice has the third-highest production of any crop in the world. Which crop is produced the most?",
+          "options": [
+            "Maize",
+            "Wheat",
+            "Sugarcane",
+            "Potatoes"
+          ],
+          "answer": 2,
+          "explanation": "Sugarcane comes first (about 1.9 billion tonnes), then maize, then rice. Maize is second, not first, and wheat leads in trade value, not in amount produced."
+        }
+      ]
+    },
+    {
+      "subject": "general-knowledge",
+      "topic": "Food",
+      "title": "Honey",
+      "source": "https://simple.wikipedia.org/wiki/Honey",
+      "questions": [
+        {
+          "id": "q1",
+          "type": "fill_blank",
+          "question": "Honeybees make honey from _____, which they collect from flowers.",
+          "answer": "nectar",
+          "accept": [],
+          "explanation": "Honey is made by honeybees from nectar, then stored in the honeycomb."
+        }
+      ]
+    },
+    {
+      "subject": "general-knowledge",
+      "topic": "Food",
+      "title": "Bread",
+      "source": "https://simple.wikipedia.org/wiki/Bread",
+      "questions": [
+        {
+          "id": "q1",
+          "type": "true_false",
+          "question": "Flatbreads such as tortilla and chapati are made with yeast so that they rise.",
+          "answer": false,
+          "explanation": "Tortilla and chapati are unleavened flatbreads: they are made from just flour and water, with no yeast, so they stay flat."
+        }
+      ]
+    },
+    {
+      "subject": "general-knowledge",
+      "topic": "Food",
+      "title": "Banana",
+      "source": "https://simple.wikipedia.org/wiki/Banana",
+      "questions": [
+        {
+          "id": "q1",
+          "type": "true_false",
+          "question": "Bananas are classed as a type of berry.",
+          "answer": true,
+          "explanation": "Even though they do not look like it, banana fruits are considered berries."
+        }
+      ]
+    },
+    {
+      "subject": "general-knowledge",
+      "topic": "Food",
+      "title": "Coffee",
+      "source": "https://simple.wikipedia.org/wiki/Coffee",
+      "questions": [
+        {
+          "id": "q1",
+          "type": "multiple_choice",
+          "question": "Where did coffee plants originally grow?",
+          "options": [
+            "Turkey",
+            "Brazil",
+            "Ethiopia",
+            "Vietnam"
+          ],
+          "answer": 2,
+          "explanation": "Coffee plants first grew in Ethiopia. They are grown in places like Turkey and South America today, but those are not where they came from."
+        }
+      ]
+    },
+    {
+      "subject": "general-knowledge",
+      "topic": "Plants",
+      "title": "Cactus",
+      "source": "https://simple.wikipedia.org/wiki/Cactus",
+      "questions": [
+        {
+          "id": "q1",
+          "type": "multiple_choice",
+          "question": "Where do almost all cactus species come from naturally?",
+          "options": [
+            "The Americas",
+            "Africa",
+            "Asia",
+            "Australia"
+          ],
+          "answer": 0,
+          "explanation": "Almost all cacti are native to the Americas, from Patagonia up to western Canada. Africa is tempting because one species also grows there, but that is a rare exception."
+        }
+      ]
+    },
+    {
+      "subject": "general-knowledge",
+      "topic": "Plants",
+      "title": "Bamboo",
+      "source": "https://simple.wikipedia.org/wiki/Bamboo",
+      "questions": [
+        {
+          "id": "q1",
+          "type": "true_false",
+          "question": "Bamboo plants flower often, usually every year.",
+          "answer": false,
+          "explanation": "Bamboo rarely flowers. Some species flower only once in their life and then die."
+        }
+      ]
+    },
+    {
+      "subject": "general-knowledge",
+      "topic": "Plants",
+      "title": "Seed",
+      "source": "https://simple.wikipedia.org/wiki/Seed",
+      "questions": [
+        {
+          "id": "q1",
+          "type": "fill_blank",
+          "question": "To start growing into a seedling, a seed needs water, air and warmth, but it does not need _____.",
+          "answer": "sunlight",
+          "accept": [
+            "sun",
+            "light",
+            "sun light"
+          ],
+          "explanation": "A seed carries its own food store, so it can begin to grow with water, air and warmth, even without sunlight."
+        }
+      ]
+    },
+    {
+      "subject": "general-knowledge",
+      "topic": "Plants",
+      "title": "Sunflower",
+      "source": "https://simple.wikipedia.org/wiki/Sunflower",
+      "questions": [
+        {
+          "id": "q1",
+          "type": "multiple_choice",
+          "question": "The sunflower is the state flower of which US state, giving it its nickname?",
+          "options": [
+            "Kansas",
+            "Texas",
+            "Ohio",
+            "Iowa"
+          ],
+          "answer": 0,
+          "explanation": "The sunflower is the state flower of Kansas, which is why Kansas is called the Sunflower State. Iowa is also a farming state, but it does not have this nickname."
+        }
+      ]
+    },
+    {
+      "subject": "general-knowledge",
+      "topic": "Plants",
+      "title": "Mushroom",
+      "source": "https://simple.wikipedia.org/wiki/Mushroom",
+      "questions": [
+        {
+          "id": "q1",
+          "type": "true_false",
+          "question": "Like plants, mushrooms make their energy from sunlight.",
+          "answer": false,
+          "explanation": "Mushrooms are part of fungi, and unlike plants they do not use sunlight to make energy."
+        }
+      ]
+    },
+    {
+      "subject": "general-knowledge",
+      "topic": "Places",
+      "title": "Antarctica",
+      "source": "https://simple.wikipedia.org/wiki/Antarctica",
+      "questions": [
+        {
+          "id": "q1",
+          "type": "true_false",
+          "question": "Even though it is covered in ice, Antarctica counts as a desert.",
+          "answer": true,
+          "explanation": "Antarctica gets very little precipitation, so it is considered a desert: the largest and coldest one in the world."
+        }
+      ]
+    },
+    {
+      "subject": "general-knowledge",
+      "topic": "Places",
+      "title": "Pacific Ocean",
+      "source": "https://simple.wikipedia.org/wiki/Pacific_Ocean",
+      "questions": [
+        {
+          "id": "q1",
+          "type": "multiple_choice",
+          "question": "The Pacific Ocean is slowly shrinking as its sea floor is pushed down toward the centre of the Earth. What is this process called?",
+          "options": [
+            "Subduction",
+            "Erosion",
+            "Desertification",
+            "Evaporation"
+          ],
+          "answer": 0,
+          "explanation": "Subduction is when the sea floor folds down toward the Earth's centre, and it causes many earthquakes and volcanoes around the Pacific. Erosion is the wearing away of rock by water or wind, which is a different process."
+        }
+      ]
+    },
+    {
+      "subject": "general-knowledge",
+      "topic": "Places",
+      "title": "Sahara",
+      "source": "https://simple.wikipedia.org/wiki/Sahara",
+      "questions": [
+        {
+          "id": "q1",
+          "type": "true_false",
+          "question": "The Sahara is the driest place on Earth.",
+          "answer": false,
+          "explanation": "The Sahara is the largest hot desert and one of the hottest places on Earth, but not the driest. The driest is the Atacama Desert in South America."
+        }
+      ]
+    },
+    {
+      "subject": "general-knowledge",
+      "topic": "Places",
+      "title": "Mount Everest",
+      "source": "https://simple.wikipedia.org/wiki/Mount_Everest",
+      "questions": [
+        {
+          "id": "q1",
+          "type": "fill_blank",
+          "question": "Near the top of Mount Everest the air is too thin for people to survive, so this area is called the _____ zone.",
+          "answer": "death",
+          "accept": [
+            "Death"
+          ],
+          "explanation": "The top of Everest is in the death zone, where climbers usually need bottles of oxygen to breathe."
+        }
+      ]
+    },
+    {
+      "subject": "general-knowledge",
+      "topic": "Places",
+      "title": "Grand Canyon",
+      "source": "https://simple.wikipedia.org/wiki/Grand_Canyon",
+      "questions": [
+        {
+          "id": "q1",
+          "type": "multiple_choice",
+          "question": "Which river carved out the Grand Canyon in Arizona?",
+          "options": [
+            "Colorado River",
+            "Mississippi River",
+            "Missouri River",
+            "Rio Grande"
+          ],
+          "answer": 0,
+          "explanation": "The Colorado River and its smaller rivers cut through layer after layer of rock over millions of years. The Rio Grande is also in the south-west of the US, but it did not form the canyon."
+        }
+      ]
+    },
+    {
+      "subject": "general-knowledge",
+      "topic": "Sport",
+      "title": "Basketball",
+      "source": "https://simple.wikipedia.org/wiki/Basketball",
+      "questions": [
+        {
+          "id": "q1",
+          "type": "true_false",
+          "question": "In basketball, a team scores by getting the ball into the hoop on its own side of the court.",
+          "answer": false,
+          "explanation": "Teams try to get the ball into the hoop on the opponent's side of the court, not their own."
+        }
+      ]
+    },
+    {
+      "subject": "general-knowledge",
+      "topic": "Sport",
+      "title": "Association football",
+      "source": "https://simple.wikipedia.org/wiki/Association_football",
+      "questions": [
+        {
+          "id": "q1",
+          "type": "multiple_choice",
+          "question": "In football (soccer), which player may handle the ball during play, inside their own penalty area?",
+          "options": [
+            "The goalkeeper",
+            "The captain",
+            "The striker",
+            "The defender"
+          ],
+          "answer": 0,
+          "explanation": "Only the goalkeeper may use their hands, and only in their own penalty area; outfield players use their feet, head or body. Being captain does not give a player that right."
+        }
+      ]
+    },
+    {
+      "subject": "general-knowledge",
+      "topic": "Sport",
+      "title": "Olympic Games",
+      "source": "https://simple.wikipedia.org/wiki/Olympic_Games",
+      "questions": [
+        {
+          "id": "q1",
+          "type": "fill_blank",
+          "question": "The first modern Olympic Games were held in 1896 in the Greek city of _____.",
+          "answer": "Athens",
+          "accept": [
+            "Athina",
+            "Athens, Greece"
+          ],
+          "explanation": "The first modern Olympics took place in Athens, Greece, in 1896. The ancient games had been held at Olympia."
+        }
+      ]
+    },
+    {
+      "subject": "general-knowledge",
+      "topic": "Sport",
+      "title": "Bicycle",
+      "source": "https://simple.wikipedia.org/wiki/Bicycle",
+      "questions": [
+        {
+          "id": "q1",
+          "type": "true_false",
+          "question": "According to one study, road bicycle racing is one of the ten most popular sports to watch in the world.",
+          "answer": true,
+          "explanation": "One study ranked road bicycle racing as the eighth most popular spectator sport in the world."
+        }
+      ]
+    },
+    {
+      "subject": "general-knowledge",
+      "topic": "Sport",
+      "title": "Table tennis",
+      "source": "https://simple.wikipedia.org/wiki/Table_tennis",
+      "questions": [
+        {
+          "id": "q1",
+          "type": "multiple_choice",
+          "question": "In which country was table tennis invented, in 1880?",
+          "options": [
+            "England",
+            "China",
+            "Japan",
+            "United States"
+          ],
+          "answer": 0,
+          "explanation": "Table tennis was invented in England in 1880. China is tempting because many of today's best players come from there, but the game did not start there."
+        }
+      ]
+    },
+    {
+      "subject": "general-knowledge",
+      "topic": "Music",
+      "title": "Guitar",
+      "source": "https://simple.wikipedia.org/wiki/Guitar",
+      "questions": [
+        {
+          "id": "q1",
+          "type": "fill_blank",
+          "question": "The small, thin piece of plastic some players use instead of their fingers to pluck guitar strings is called a _____.",
+          "answer": "plectrum",
+          "accept": [
+            "guitar pick",
+            "pick",
+            "plectra",
+            "plectrums"
+          ],
+          "explanation": "Guitar strings can be plucked with the fingers and fingernails or with a thin plastic plectrum, also known as a guitar pick."
+        }
+      ]
+    },
+    {
+      "subject": "general-knowledge",
+      "topic": "Music",
+      "title": "The Beatles",
+      "source": "https://simple.wikipedia.org/wiki/The_Beatles",
+      "questions": [
+        {
+          "id": "q1",
+          "type": "multiple_choice",
+          "question": "In which city did The Beatles start out in 1960?",
+          "options": [
+            "Liverpool",
+            "London",
+            "Hamburg",
+            "Manchester"
+          ],
+          "answer": 0,
+          "explanation": "The Beatles formed in Liverpool, England. They also played clubs in Hamburg in their early years, but that is not where the band started."
+        }
+      ]
+    },
+    {
+      "subject": "general-knowledge",
+      "topic": "Music",
+      "title": "Violin",
+      "source": "https://simple.wikipedia.org/wiki/Violin",
+      "questions": [
+        {
+          "id": "q1",
+          "type": "true_false",
+          "question": "Like a guitar, a violin has frets on its fingerboard to mark where the notes are.",
+          "answer": false,
+          "explanation": "Unlike a guitar, a violin has no frets or other markers on its fingerboard, so the player has to find the notes by ear and practice."
+        }
+      ]
+    },
+    {
+      "subject": "general-knowledge",
+      "topic": "Music",
+      "title": "Wolfgang Amadeus Mozart",
+      "source": "https://simple.wikipedia.org/wiki/Wolfgang_Amadeus_Mozart",
+      "questions": [
+        {
+          "id": "q1",
+          "type": "multiple_choice",
+          "question": "In which city was Mozart born?",
+          "options": [
+            "Salzburg",
+            "Vienna",
+            "Munich",
+            "Paris"
+          ],
+          "answer": 0,
+          "explanation": "Mozart was born in Salzburg, now in Austria. Vienna is tempting because he moved there later, married there and died there."
+        }
+      ]
+    },
+    {
+      "subject": "general-knowledge",
+      "topic": "Music",
+      "title": "Ludwig van Beethoven",
+      "source": "https://simple.wikipedia.org/wiki/Ludwig_van_Beethoven",
+      "questions": [
+        {
+          "id": "q1",
+          "type": "true_false",
+          "question": "Beethoven stopped writing music once he became completely deaf.",
+          "answer": false,
+          "explanation": "Beethoven was completely deaf by 1817 and could no longer play concerts, but he kept composing and wrote some of his greatest works in that time."
+        }
+      ]
+    },
+    {
+      "subject": "general-knowledge",
+      "topic": "Art and games",
+      "title": "Mona Lisa",
+      "source": "https://simple.wikipedia.org/wiki/Mona_Lisa",
+      "questions": [
+        {
+          "id": "q1",
+          "type": "multiple_choice",
+          "question": "Which Renaissance artist painted the Mona Lisa?",
+          "options": [
+            "Leonardo da Vinci",
+            "Michelangelo",
+            "Raphael",
+            "Botticelli"
+          ],
+          "answer": 0,
+          "explanation": "The Mona Lisa was painted in oil by Leonardo da Vinci in Florence. Michelangelo was also a famous Renaissance artist, but he did not paint it."
+        },
+        {
+          "id": "q2",
+          "type": "fill_blank",
+          "question": "Today the Mona Lisa belongs to France and hangs permanently in the _____ museum in Paris.",
+          "answer": "Louvre",
+          "accept": [
+            "the Louvre",
+            "Louvre Museum",
+            "Musée du Louvre",
+            "Musee du Louvre"
+          ],
+          "explanation": "The Mona Lisa is on permanent display at the Louvre, and the museum says about 80 percent of its visitors come to see it."
+        }
+      ]
+    },
+    {
+      "subject": "general-knowledge",
+      "topic": "Art and games",
+      "title": "Origami",
+      "source": "https://simple.wikipedia.org/wiki/Origami",
+      "questions": [
+        {
+          "id": "q1",
+          "type": "true_false",
+          "question": "Modern origami encourages folding a single sheet of paper without cutting or gluing it.",
+          "answer": true,
+          "explanation": "Modern origami promotes using one piece of paper, with no cuts and no glue. Modular origami is a different style that joins many small pieces."
+        }
+      ]
+    },
+    {
+      "subject": "general-knowledge",
+      "topic": "Art and games",
+      "title": "Chess",
+      "source": "https://simple.wikipedia.org/wiki/Chess",
+      "questions": [
+        {
+          "id": "q1",
+          "type": "multiple_choice",
+          "question": "How many squares are there on a chessboard?",
+          "options": [
+            "64",
+            "49",
+            "81",
+            "100"
+          ],
+          "answer": 0,
+          "explanation": "Eight rows of eight squares make 64 squares. 81 would be a nine-by-nine board."
+        },
+        {
+          "id": "q2",
+          "type": "true_false",
+          "question": "In chess, the player with the black pieces always makes the first move.",
+          "answer": false,
+          "explanation": "White always moves first, which is why White is thought to have a small advantage and wins a bit more often in tournaments."
+        }
+      ]
+    }
+  ]
+}

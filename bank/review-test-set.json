@@ -1,0 +1,98 @@
+{
+  "version": 1,
+  "quizzes": [
+    {
+      "subject": "general-knowledge",
+      "topic": "Space",
+      "title": "Planets and the Sun",
+      "source": "https://simple.wikipedia.org/wiki/Jupiter",
+      "questions": [
+        {
+          "id": "q1",
+          "type": "multiple_choice",
+          "question": "Which planet is the largest in the Solar System?",
+          "options": ["Saturn", "Jupiter", "Neptune", "Earth"],
+          "answer": 1,
+          "explanation": "Jupiter is the largest planet; Saturn is second."
+        },
+        {
+          "id": "q2",
+          "type": "true_false",
+          "question": "Is Jupiter a gas giant?",
+          "answer": true,
+          "explanation": "Jupiter is made mostly of gas, so it is a gas giant."
+        },
+        {
+          "id": "q3",
+          "type": "multiple_choice",
+          "question": "Which planet is the fifth from the Sun?",
+          "options": ["Mars", "Jupiter", "Saturn", "Venus"],
+          "answer": 2,
+          "explanation": "Counting from the Sun: Mercury, Venus, Earth, Mars, then the fifth."
+        },
+        {
+          "id": "q4",
+          "type": "fill_blank",
+          "question": "Jupiter, Saturn, Uranus and Neptune are called gas _____.",
+          "answer": "giants",
+          "accept": ["giant"],
+          "explanation": "They are the gas giants: large planets made mostly of gas."
+        },
+        {
+          "id": "q5",
+          "type": "multiple_choice",
+          "question": "Which of these is a gas giant?",
+          "options": ["Mars", "Saturn", "Jupiter", "Venus"],
+          "answer": 1,
+          "explanation": "Saturn is a gas giant."
+        }
+      ]
+    },
+    {
+      "subject": "general-knowledge",
+      "topic": "Food",
+      "title": "Honey",
+      "source": "https://simple.wikipedia.org/wiki/Honey",
+      "questions": [
+        {
+          "id": "q1",
+          "type": "true_false",
+          "question": "Is honey made by honeybees from nectar?",
+          "answer": true,
+          "explanation": "Honeybees collect nectar from flowers and turn it into honey."
+        },
+        {
+          "id": "q2",
+          "type": "true_false",
+          "question": "Is it true that honey always stays liquid?",
+          "answer": true,
+          "explanation": "Honey is a sweet liquid."
+        },
+        {
+          "id": "q3",
+          "type": "fill_blank",
+          "question": "Bees store honey in a _____, which is their food store.",
+          "answer": "honeycomb",
+          "accept": ["comb", "honey comb"],
+          "explanation": "Bees put honey into the honeycomb, their storage for food."
+        },
+        {
+          "id": "q4",
+          "type": "multiple_choice",
+          "question": "What do honeybees make honey from?",
+          "options": ["Nectar", "A bicycle", "Rocks", "The Moon"],
+          "answer": 0,
+          "explanation": "Honey is made from nectar collected from flowers."
+        },
+        {
+          "id": "q5",
+          "type": "multiple_choice",
+          "question": "Why do honeybees make and store honey?",
+          "options": ["To eat it later, when there are fewer flowers", "To keep the hive warm", "To attract other insects", "To build the walls of the hive"],
+          "answer": 0,
+          "explanation": "Honey is the bees' food store for times when they can't find nectar, such as winter."
+        }
+      ]
+    }
+  ]
+}

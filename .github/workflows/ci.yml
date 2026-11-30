@@ -18,6 +18,8 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - name: Validate the question bank
+        run: node scripts/validate-bank.mjs
       - run: npx tsc --noEmit
       - run: npx expo lint
       - run: npx jest --ci
